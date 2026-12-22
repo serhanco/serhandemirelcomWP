@@ -16,5 +16,5 @@ $hover     = $hovers[ ( $args['index'] ?? 0 ) % count( $hovers ) ];
         <?php endif; ?>
     </div>
     <p class="text-gray-400 text-sm mb-2 font-medium"><?php echo esc_html( sd_insight_meta( $card_post->ID ) ); ?></p>
-    <h4 class="text-2xl font-bold text-white <?php echo esc_attr( $hover ); ?> transition-colors duration-300"><?php echo esc_html( get_the_title( $card_post ) ); ?></h4>
+    <h3 class="text-2xl font-bold text-white <?php echo esc_attr( $hover ); ?> transition-colors duration-300"><?php echo esc_html( get_the_title( $card_post ) ); ?></h3>
 </a>

@@ -133,7 +133,7 @@ function sd_author() {
 		'photo'     => (string) ( $profile['headshot_url'] ?? '' ),
 		'place'     => (string) ( $profile['city'] ?? '' ),
 		'years'     => $since > 1950 ? max( 1, (int) gmdate( 'Y' ) - $since ) : 0,
-		'expertise' => array_slice( (array) ( $profile['knows_about'] ?? array() ), 0, 3 ),
+		'expertise' => array_slice( sdc_topic_names( (array) ( $profile['knows_about'] ?? array() ) ), 0, 3 ),
 		'linkedin'  => $linkedin,
 		'booking'   => (string) ( $profile['booking_url'] ?? '' ),
 	);

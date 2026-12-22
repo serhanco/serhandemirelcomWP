@@ -257,8 +257,12 @@ msgid "Default SEO description"
 msgstr "Descrizione SEO predefinita"
 
 #: inc/options.php:51
-msgid "Serhan Demirel - Digital Solutions Architect specializing in business transformation, scalable digital foundations, and AI & automation."
-msgstr "Serhan Demirel - Architetto di soluzioni digitali specializzato in trasformazione aziendale, basi digitali scalabili, IA e automazione."
+msgid ""
+"Serhan Demirel - Digital Solutions Architect specializing in business "
+"transformation, scalable digital foundations, and AI & automation."
+msgstr ""
+"Serhan Demirel - Architetto di soluzioni digitali specializzato in "
+"trasformazione aziendale, basi digitali scalabili, IA e automazione."
 
 #: inc/options.php:54
 msgid "Sharing image"
@@ -267,10 +271,11 @@ msgstr "Immagine di condivisione"
 #: inc/options.php:56
 msgid ""
 "Shown when the site is shared on LinkedIn, WhatsApp or X. 1200×630 works "
-"best. Empty uses the SD logo."
+"best. Empty uses the theme's card with your name and title."
 msgstr ""
 "Mostrata quando il sito viene condiviso su LinkedIn, WhatsApp o X. Il "
-"formato ideale è 1200×630. Se vuoto, viene usato il logo SD."
+"formato 1200×630 funziona meglio. Se vuoto, si usa la scheda del tema con il"
+" tuo nome e titolo."
 
 #: inc/options.php:61
 msgid "Hero"
@@ -1385,8 +1390,17 @@ msgid "Short bio (about 50 words)"
 msgstr "Breve biografia (circa 50 parole)"
 
 #: inc/profile.php:46
-msgid "Serhan Demirel is an Istanbul-based digital solutions architect. He helps companies grow through data-driven digital marketing, builds web products and landing pages, automates work with AI, improves search and AI visibility, and trains teams for digital transformation."
-msgstr "Serhan Demirel è un architetto di soluzioni digitali con sede a Istanbul. Aiuta le aziende a crescere con un marketing digitale basato sui dati, sviluppa prodotti web e landing page, automatizza il lavoro con l'IA, migliora la visibilità nei motori di ricerca e nelle risposte dell'IA e forma i team per la trasformazione digitale."
+msgid ""
+"Serhan Demirel is an Istanbul-based digital solutions architect. He helps "
+"companies grow through data-driven digital marketing, builds web products "
+"and landing pages, automates work with AI, improves search and AI "
+"visibility, and trains teams for digital transformation."
+msgstr ""
+"Serhan Demirel è un architetto di soluzioni digitali con sede a Istanbul. "
+"Aiuta le aziende a crescere con un marketing digitale basato sui dati, "
+"sviluppa prodotti web e landing page, automatizza il lavoro con l'IA, "
+"migliora la visibilità nei motori di ricerca e nelle risposte dell'IA e "
+"forma i team per la trasformazione digitale."
 
 #: inc/profile.php:47
 msgid ""
@@ -1463,8 +1477,19 @@ msgstr ""
 "Formazione aziendale"
 
 #: inc/profile.php:82
-msgid "One topic per line."
-msgstr "Un argomento per riga."
+msgid ""
+"One topic per line. To link a topic to the page that defines it, add \" | \""
+" and its address, e.g. \"Search engine optimization | "
+"https://en.wikipedia.org/wiki/Search_engine_optimization\". Search engines "
+"and AI assistants then know exactly which topic you mean; the site shows "
+"only the name."
+msgstr ""
+"Un argomento per riga. Per collegare un argomento alla pagina che lo "
+"definisce, aggiungi \" | \" e il suo indirizzo, ad es. \"Ottimizzazione per "
+"i motori di ricerca | "
+"https://it.wikipedia.org/wiki/Ottimizzazione_per_i_motori_di_ricerca\". "
+"Motori di ricerca e assistenti IA sanno così esattamente di quale argomento "
+"si tratta; il sito mostra solo il nome."
 
 #: inc/profile.php:85
 msgid "Profile links"
@@ -1688,3 +1713,33 @@ msgstr "Troppi messaggi. Riprova tra un'ora oppure scrivi su WhatsApp."
 msgctxt "job title"
 msgid "Digital Solutions Architect"
 msgstr "Architetto di soluzioni digitali"
+
+#: template-parts/expertise.php
+msgid "Previous"
+msgstr "Precedente"
+
+#: template-parts/expertise.php
+msgid "Next"
+msgstr "Successivo"
+
+#: header.php
+msgid "Skip to content"
+msgstr "Vai al contenuto"
+
+#: inc/options.php
+msgid "Introduction"
+msgstr "Presentazione"
+
+#: inc/options.php
+msgid "Show the introduction"
+msgstr "Mostra la presentazione"
+
+#: inc/options.php
+msgid ""
+"One or two sentences under the subtitle that say who you are and what you "
+"do. Search engines and AI assistants read it as the definition of you. Empty"
+" uses the short bio from Profile."
+msgstr ""
+"Una o due frasi sotto il sottotitolo che dicono chi sei e cosa fai. Motori "
+"di ricerca e assistenti IA le leggono come la tua definizione. Se vuoto, si "
+"usa la biografia breve del Profilo."

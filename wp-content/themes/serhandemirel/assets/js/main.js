@@ -180,15 +180,17 @@ function initPortfolio() {
 
     const sliderInner = document.getElementById('word-slider');
     if (sliderInner) {
-        // Kelimeleri HTML'e enjekte et
-        words.forEach(word => {
-            const div = document.createElement('div');
-            div.className = 'word-item';
-            div.innerText = word + ".";
-            sliderInner.appendChild(div);
-        });
+        // Kelimeler HTML'de geliyor; yoksa (eski şablon) buradan ekle
+        if (!sliderInner.querySelector('.word-item')) {
+            words.forEach(word => {
+                const div = document.createElement('div');
+                div.className = 'word-item';
+                div.innerText = word + ".";
+                sliderInner.appendChild(div);
+            });
+        }
 
-        const totalWords = words.length;
+        const totalWords = sliderInner.querySelectorAll('.word-item').length;
         // Sona kadar kaydırma miktarı
         const translationAmount = -100 * ((totalWords - 1) / totalWords);
 

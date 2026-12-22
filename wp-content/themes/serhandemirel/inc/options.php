@@ -53,7 +53,7 @@ function sd_option_tabs() {
 				'og_image'        => array(
 					'label' => __( 'Sharing image', 'serhandemirel' ),
 					'type'  => 'image',
-					'help'  => __( 'Shown when the site is shared on LinkedIn, WhatsApp or X. 1200×630 works best. Empty uses the SD logo.', 'serhandemirel' ),
+					'help'  => __( 'Shown when the site is shared on LinkedIn, WhatsApp or X. 1200×630 works best. Empty uses the theme\'s card with your name and title.', 'serhandemirel' ),
 				),
 				'block_ai_training' => array(
 					'label' => __( 'Keep AI training crawlers out', 'serhandemirel' ),
@@ -81,6 +81,17 @@ function sd_option_tabs() {
 					'type'    => 'text',
 					'i18n'    => true,
 					'default' => __( 'Digital Solutions Architect', 'serhandemirel' ),
+				),
+				'hero_intro'    => array(
+					'label' => __( 'Introduction', 'serhandemirel' ),
+					'type'  => 'textarea',
+					'i18n'  => true,
+					'help'  => __( 'One or two sentences under the subtitle that say who you are and what you do. Search engines and AI assistants read it as the definition of you. Empty uses the short bio from Profile.', 'serhandemirel' ),
+				),
+				'show_hero_intro' => array(
+					'label'   => __( 'Show the introduction', 'serhandemirel' ),
+					'type'    => 'checkbox',
+					'default' => true,
 				),
 				'hero_explore'  => array(
 					'label'   => __( 'Scroll hint', 'serhandemirel' ),

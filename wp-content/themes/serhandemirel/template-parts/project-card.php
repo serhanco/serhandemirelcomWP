@@ -23,7 +23,7 @@ $accent  = $accents[ ( $args['index'] ?? 0 ) % count( $accents ) ];
             <?php elseif ( $project['location'] ) : ?>
             <p class="<?php echo esc_attr( $accent ); ?> text-sm font-bold mb-2"><?php echo esc_html( $project['location'] ); ?></p>
             <?php endif; ?>
-            <h4 class="text-2xl md:text-3xl font-bold text-white mb-2"><?php echo esc_html( $project['title'] ); ?></h4>
+            <h3 class="text-2xl md:text-3xl font-bold text-white mb-2"><?php echo esc_html( $project['title'] ); ?></h3>
             <?php if ( $project['summary'] || $project['metric'] ) : ?>
             <p class="text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
                 <?php if ( $project['metric'] ) : ?><span class="text-white font-semibold"><?php echo esc_html( $project['metric'] ); ?></span><?php echo $project['summary'] ? ' · ' : ''; ?><?php endif; ?><?php echo esc_html( $project['summary'] ); ?>

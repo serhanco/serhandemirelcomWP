@@ -1,6 +1,7 @@
 <?php
 /**
- * "We can ..." word slot, pinned while scrolling.
+ * "We can ..." word slot, pinned while scrolling. The words are in the
+ * HTML, so search engines and AI assistants read them too.
  *
  * @package serhandemirel
  */
@@ -16,7 +17,9 @@
             <span class="text-gray-100"><?php echo esc_html( sd_opt( 'words_prefix' ) ); ?></span>
             <div class="word-mask">
                 <div id="word-slider" class="word-slider-inner gradient-text">
-                    <!-- JS Injects Words Here -->
+                    <?php foreach ( sd_opt_lines( 'words' ) as $sd_word ) : ?>
+                    <div class="word-item"><?php echo esc_html( $sd_word ); ?>.</div>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>

@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<main class="relative max-w-3xl mx-auto px-6 pt-40 pb-24">
+<main id="main" class="relative max-w-3xl mx-auto px-6 pt-40 pb-24">
     <?php if ( have_posts() ) : ?>
         <?php while ( have_posts() ) : the_post(); ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class( 'mb-16' ); ?>>

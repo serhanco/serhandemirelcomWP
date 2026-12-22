@@ -79,7 +79,7 @@ function sdc_profile_fields() {
 			'type'    => 'lines',
 			'i18n'    => true,
 			'default' => __( "Digital marketing\nGrowth strategy\nLead generation\nSales optimization\nWeb application development\nLanding page optimization\nAI automation\nSearch engine optimization\nGenerative engine optimization\nCompetitor analysis\nDigital transformation\nCorporate training", 'serhandemirel' ),
-			'help'    => __( 'One topic per line.', 'serhandemirel' ),
+			'help'    => __( 'One topic per line. To link a topic to the page that defines it, add " | " and its address, e.g. "Search engine optimization | https://en.wikipedia.org/wiki/Search_engine_optimization". Search engines and AI assistants then know exactly which topic you mean; the site shows only the name.', 'serhandemirel' ),
 		),
 		'same_as'          => array(
 			'label'   => __( 'Profile links', 'serhandemirel' ),
@@ -230,6 +230,41 @@ function sdc_profile_fallback( $key, $lang ) {
 		restore_previous_locale();
 	}
 	return (string) ( $fields[ $key ]['default'] ?? '' );
+}
+
+/**
+ * Areas of expertise from the profile's "knows about" lines. A line may
+ * name the public page that defines the topic after a "|", e.g.
+ * "Search engine optimization | https://en.wikipedia.org/wiki/Search_engine_optimization";
+ * structured data links the topic to it, pages and llms.txt show the name.
+ *
+ * @param string[] $lines Lines of the field.
+ * @return array<int, array{name: string, url: string}>
+ */
+function sdc_topics( $lines ) {
+	$topics = array();
+	foreach ( (array) $lines as $line ) {
+		$parts = array_map( 'trim', explode( '|', (string) $line, 2 ) );
+		if ( '' === $parts[0] ) {
+			continue;
+		}
+		$url      = isset( $parts[1] ) ? esc_url_raw( $parts[1] ) : '';
+		$topics[] = array(
+			'name' => $parts[0],
+			'url'  => $url,
+		);
+	}
+	return $topics;
+}
+
+/**
+ * Names of the profile's areas of expertise, without their links.
+ *
+ * @param string[] $lines Lines of the field.
+ * @return string[]
+ */
+function sdc_topic_names( $lines ) {
+	return wp_list_pluck( sdc_topics( $lines ), 'name' );
 }
 
 /**

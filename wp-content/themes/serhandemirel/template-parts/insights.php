@@ -14,8 +14,8 @@ $posts_page = (int) get_option( 'page_for_posts' );
     <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div>
-                <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-pink-500 mb-4"><?php echo esc_html( sd_opt( 'insights_eyebrow' ) ); ?></h2>
-                <h3 class="text-3xl md:text-5xl font-bold text-white"><?php echo esc_html( sd_opt( 'insights_title' ) ); ?></h3>
+                <p class="text-sm font-bold tracking-[0.2em] uppercase text-pink-500 mb-4"><?php echo esc_html( sd_opt( 'insights_eyebrow' ) ); ?></p>
+                <h2 class="text-3xl md:text-5xl font-bold text-white"><?php echo esc_html( sd_opt( 'insights_title' ) ); ?></h2>
             </div>
             <?php if ( $posts_page ) : ?>
             <a href="<?php echo esc_url( get_permalink( $posts_page ) ); ?>" class="px-5 py-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-sm font-medium transition-colors"><?php esc_html_e( 'All insights', 'serhandemirel' ); ?> →</a>

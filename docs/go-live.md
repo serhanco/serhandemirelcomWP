@@ -34,8 +34,10 @@ Site tek dilde de çalışır: Polylang kurulmazsa **Ayarlar → Genel → Site 
 - **Ayarlar → Okuma**: "Arama motorlarının siteyi dizine eklemesini engelle" işaretini kaldırın.
 - Yapılandırılmış veri (JSON-LD) ve `/llms.txt` tema tarafından otomatik üretilir. Yoast, Rank Math, AIOSEO veya SEOPress kurarsanız temanın JSON-LD'si kendini kapatır (çakışma olmaz). Kontrol için: [Google Zengin Sonuç Testi](https://search.google.com/test/rich-results) ve [Schema Markup Validator](https://validator.schema.org/).
 - `https://serhandemirel.com/llms.txt` adresini açıp metni okuyun.
-- Google Search Console ve Bing Webmaster Tools'a siteyi ekleyin, `wp-sitemap.xml` site haritasını gönderin.
-- AI tarayıcıları (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) varsayılan olarak engellenmez. Görünürlük hedefi için böyle kalması önerilir.
+- **Tek adres:** `www.serhandemirel.com` ile `serhandemirel.com` ikisi de açılıyorsa birini (önerilen: `serhandemirel.com`) diğerine 301 ile yönlendirin (hPanel → Alan adları → Yönlendirmeler, ya da Cloudflare kuralı). **Ayarlar → Genel**'deki iki adres de aynı ana adres olmalı.
+- Google Search Console ve Bing Webmaster Tools'a siteyi ekleyin (Bing, Search Console'dan içe aktarabilir), `wp-sitemap.xml` site haritasını gönderin. Search Console'da **Ayarlar → Search generative AI features** ayarını açık bırakın; Bing'de **AI Performance** raporunu izleyin.
+- AI tarayıcıları (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) tema tarafında varsayılan olarak engellenmez. Görünürlük hedefi için böyle kalması önerilir.
+- **CDN'in AI tarayıcı ayarı:** Hostinger CDN (Cloudflare) açıkken robots.txt'nin başına kendi "Cloudflare Managed content" bloğunu ekler ve eğitim botlarını (GPTBot, ClaudeBot, CCBot, Amazonbot…) kenarda 403 ile durdurabilir; bu, temanın ayarını geçersiz kılar. hPanel → **Analytics → AI traffic → AI crawlers** (ya da CDN → AI Audit) ekranında politikayı temanın ayarıyla aynı yapın. Sonra `https://serhandemirel.com/robots.txt` adresinde Cloudflare bloğunun gittiğini ve Bing Webmaster Tools'taki **URL Inspection → Live test**'in sayfayı okuyabildiğini kontrol edin (Bingbot ve Applebot'un da engellenmediğinden emin olun).
 
 ## 5. İletişim formu
 
@@ -47,3 +49,4 @@ Site tek dilde de çalışır: Polylang kurulmazsa **Ayarlar → Genel → Site 
 - Gizli pencerede ana sayfayı farklı tarayıcı dilleriyle açın: ilk ziyarette ilgili dile geçmeli, dil seçiciden İngilizceyi seçtikten sonra bir daha yönlendirmemeli.
 - Mobilde menüyü ve dil seçiciyi deneyin.
 - Her dilde bir hizmet sayfası, About ve bir proje açın; sayfa kaynağında `hreflang` ve `x-default` satırlarını görün.
+- Ana sayfayı LinkedIn [Post Inspector](https://www.linkedin.com/post-inspector/) ile açın: 1200×630 kart görünmeli. Insights ve Work sayfalarının kaynağında `rel="canonical"` olmalı, `/author/…` adresi Hakkımda'ya gitmeli.

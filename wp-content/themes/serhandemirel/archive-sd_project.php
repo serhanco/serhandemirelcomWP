@@ -14,13 +14,13 @@ while ( have_posts() ) {
 }
 $filters = is_post_type_archive( 'sd_project' ) ? sd_work_filters( $projects ) : array();
 ?>
-<main class="relative overflow-hidden">
+<main id="main" class="relative overflow-hidden">
     <div class="absolute bottom-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-purple-900/10 blur-[150px] pointer-events-none z-0"></div>
 
     <section class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-24">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div>
-                <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-blue-500 mb-4"><?php echo esc_html( sd_opt( 'work_eyebrow' ) ); ?></h2>
+                <p class="text-sm font-bold tracking-[0.2em] uppercase text-blue-500 mb-4"><?php echo esc_html( sd_opt( 'work_eyebrow' ) ); ?></p>
                 <h1 class="text-4xl md:text-6xl font-bold text-white"><?php echo esc_html( is_tax() ? single_term_title( '', false ) : sd_opt( 'work_title' ) ); ?></h1>
             </div>
 

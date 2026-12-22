@@ -66,7 +66,18 @@ function sdc_schema_person() {
 		$person['sameAs'] = $profile['same_as'];
 	}
 	if ( $profile['knows_about'] ) {
-		$person['knowsAbout'] = $profile['knows_about'];
+		// "Topic | https://en.wikipedia.org/wiki/…" lines become a Thing linked
+		// to the public page that defines the topic; plain lines stay text.
+		$person['knowsAbout'] = array_map(
+			function ( $topic ) {
+				return $topic['url'] ? array(
+					'@type'  => 'Thing',
+					'name'   => $topic['name'],
+					'sameAs' => $topic['url'],
+				) : $topic['name'];
+			},
+			sdc_topics( $profile['knows_about'] )
+		);
 	}
 	if ( $profile['languages_spoken'] ) {
 		$person['knowsLanguage'] = $profile['languages_spoken'];
@@ -162,14 +173,17 @@ function sdc_schema_graph() {
 
 	/**
 	 * Filters whether this page is about Serhan (ProfilePage with the
-	 * Person as its main entity): the home page and the About template.
+	 * Person as its main entity). One page carries it: the About page, or
+	 * the home page while no About page is published. The home page is
+	 * otherwise a WebPage about the Person.
 	 *
 	 * @param bool $is_profile Whether it is a profile page.
 	 */
-	$is_profile = (bool) apply_filters( 'sdc_is_profile_page', is_front_page() || is_page_template( 'template-profile.php' ) );
+	$about      = function_exists( 'sd_about_url' ) ? sd_about_url() : '';
+	$is_profile = (bool) apply_filters( 'sdc_is_profile_page', is_page_template( 'template-profile.php' ) || ( is_front_page() && ! $about ) );
 
 	$page = array(
-		'@type'      => $is_profile ? 'ProfilePage' : ( is_singular() ? 'WebPage' : 'CollectionPage' ),
+		'@type'      => $is_profile ? 'ProfilePage' : ( is_singular() || is_front_page() ? 'WebPage' : 'CollectionPage' ),
 		'@id'        => $url . '#webpage',
 		'url'        => $url,
 		'name'       => wp_get_document_title(),
@@ -178,6 +192,8 @@ function sdc_schema_graph() {
 	);
 	if ( $is_profile ) {
 		$page['mainEntity'] = $person;
+	} elseif ( is_front_page() ) {
+		$page['about'] = $person;
 	}
 
 	$crumbs = sdc_schema_breadcrumbs( $url );
@@ -188,14 +204,16 @@ function sdc_schema_graph() {
 
 	if ( is_singular() ) {
 		$post                  = get_queried_object();
-		$dates                 = sdc_dates( $post->ID );
 		$page['datePublished'] = get_post_time( 'c', true, $post );
-		$page['dateModified']  = $dates['updated'] ? gmdate( 'c', strtotime( $dates['updated'] ) ) : get_post_time( 'c', true, $post );
+		$page['dateModified']  = sdc_modified_iso( $post );
 		$page['author']        = $person;
-		if ( has_post_thumbnail( $post ) ) {
+		$cover                 = has_post_thumbnail( $post ) ? wp_get_attachment_image_src( get_post_thumbnail_id( $post ), 'full' ) : false;
+		if ( $cover ) {
 			$page['primaryImageOfPage'] = array(
-				'@type' => 'ImageObject',
-				'url'   => get_the_post_thumbnail_url( $post, 'full' ),
+				'@type'  => 'ImageObject',
+				'url'    => $cover[0],
+				'width'  => (int) $cover[1],
+				'height' => (int) $cover[2],
 			);
 		}
 		$main = sdc_schema_main_entity( $post, $url, $person );
@@ -245,20 +263,17 @@ function sdc_schema_main_entity( $post, $url, $person ) {
 				'headline'         => get_the_title( $post ),
 				'description'      => wp_strip_all_tags( get_the_excerpt( $post ) ),
 				'datePublished'    => get_post_time( 'c', true, $post ),
-				'dateModified'     => get_post_modified_time( 'c', true, $post ),
+				'dateModified'     => sdc_modified_iso( $post ),
 				'author'           => $person,
 				'publisher'        => $person,
 				'mainEntityOfPage' => array( '@id' => $url . '#webpage' ),
 				'inLanguage'       => sdc_schema_language(),
-				'wordCount'        => str_word_count( wp_strip_all_tags( $post->post_content ) ),
+				'wordCount'        => sdc_word_count( $post->post_content ),
 			);
 			if ( $image ) {
 				$article['image'] = $image;
 			}
 			$extras = sdc_post_extras( $post->ID );
-			if ( $extras['reviewed'] ) {
-				$article['dateModified'] = gmdate( 'c', strtotime( $extras['reviewed'] ) );
-			}
 			if ( $extras['question'] ) {
 				$article['alternativeHeadline'] = $extras['question'];
 			}
@@ -621,7 +636,45 @@ function sdc_schema_archive( $url, $person, &$page ) {
 			$nodes[] = sdc_schema_faq( $data['faq'], $url );
 		}
 	}
+	// Insights, Work, Services, industry, service and category lists: the
+	// pages they list, in order, so the collection is readable as a whole.
+	if ( empty( $page['mainEntity'] ) && ! is_search() && ! is_front_page() ) {
+		$list = sdc_schema_item_list( $url );
+		if ( $list ) {
+			$nodes[]            = $list;
+			$page['mainEntity'] = array( '@id' => $list['@id'] );
+		}
+	}
 	return $nodes;
+}
+
+/**
+ * ItemList of the posts the current list page shows.
+ *
+ * @param string $url Page URL.
+ * @return array|null
+ */
+function sdc_schema_item_list( $url ) {
+	global $wp_query;
+	if ( empty( $wp_query->posts ) ) {
+		return null;
+	}
+	$offset = max( 0, ( (int) get_query_var( 'paged' ) - 1 ) * (int) $wp_query->get( 'posts_per_page' ) );
+	$items  = array();
+	foreach ( array_values( $wp_query->posts ) as $i => $post ) {
+		$items[] = array(
+			'@type'    => 'ListItem',
+			'position' => $offset + $i + 1,
+			'url'      => get_permalink( $post ),
+			'name'     => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ),
+		);
+	}
+	return array(
+		'@type'           => 'ItemList',
+		'@id'             => $url . '#list',
+		'numberOfItems'   => count( $items ),
+		'itemListElement' => $items,
+	);
 }
 
 /**
