@@ -62,6 +62,27 @@ function sdc_schema_person() {
 	if ( $profile['headshot_url'] ) {
 		$person['image'] = $profile['headshot_url'];
 	}
+	// Press photos join the profile photo, so image search knows them as the person.
+	$photos = function_exists( 'sd_press_photos' ) ? sd_press_photos() : array();
+	if ( $photos ) {
+		$images = $profile['headshot_url'] ? array( array( '@type' => 'ImageObject', 'contentUrl' => $profile['headshot_url'], 'caption' => $profile['full_name'] ) ) : array();
+		foreach ( $photos as $photo ) {
+			if ( (int) $profile['headshot'] === $photo['id'] ) {
+				continue;
+			}
+			$images[] = array_filter(
+				array(
+					'@type'      => 'ImageObject',
+					'contentUrl' => $photo['full'],
+					'caption'    => $photo['alt'] ? $photo['alt'] : $profile['full_name'],
+					'creditText' => $photo['caption'],
+					'width'      => $photo['width'],
+					'height'     => $photo['height'],
+				)
+			);
+		}
+		$person['image'] = $images;
+	}
 	if ( $profile['same_as'] ) {
 		$person['sameAs'] = $profile['same_as'];
 	}
@@ -334,6 +355,50 @@ function sdc_schema_main_entity( $post, $url, $person ) {
 			);
 			if ( $project['tools'] ) {
 				$work['keywords'] = implode( ', ', $project['tools'] );
+			}
+			// Every image and video of the project, so image and video
+			// search can show them with the project page.
+			if ( function_exists( 'sd_gallery_items' ) ) {
+				$images = $image ? array( array( '@type' => 'ImageObject', 'contentUrl' => $image, 'caption' => $project['title'] ) ) : array();
+				$videos = array();
+				$date   = get_post_time( 'c', true, $post );
+				foreach ( sd_gallery_items( $project['gallery'] ) as $item ) {
+					if ( 'video' === $item['kind'] ) {
+						$videos[] = sd_video_schema(
+							array(
+								'provider' => 'file',
+								'url'      => $item['full'],
+								'embed'    => $item['full'],
+								'thumb'    => get_the_post_thumbnail_url( $item['id'], 'large' ) ? (string) get_the_post_thumbnail_url( $item['id'], 'large' ) : (string) get_the_post_thumbnail_url( $post, 'large' ),
+								'title'    => $item['caption'] ? $item['caption'] : $item['title'],
+							),
+							$project['summary'],
+							$date
+						);
+						continue;
+					}
+					$images[] = array_filter(
+						array(
+							'@type'      => 'ImageObject',
+							'contentUrl' => $item['full'],
+							'caption'    => $item['caption'] ? $item['caption'] : $item['alt'],
+						)
+					);
+				}
+				foreach ( sd_project_videos( $post->ID ) as $video ) {
+					$videos[] = sd_video_schema( $video, $project['summary'], $date );
+				}
+				// Uploaded videos need a cover to be listed; leave out those without one.
+				$videos = array_values( array_filter( $videos, function ( $v ) { return ! empty( $v['thumbnailUrl'] ); } ) );
+				if ( count( $images ) > 1 ) {
+					$work['image'] = $images;
+				}
+				if ( $videos ) {
+					$work['video'] = $videos;
+				}
+			}
+			if ( $project['involvement_label'] ) {
+				$work['creditText'] = sprintf( '%s: %s', $project['involvement_label'], sdc_get_profile()['full_name'] );
 			}
 			if ( $project['client'] && ! $project['hidden'] ) {
 				$work['sourceOrganization'] = array_filter(

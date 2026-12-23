@@ -150,21 +150,27 @@ function sdc_render_field( $name, $field, $value ) {
 				break;
 
 			case 'gallery':
+				$library = $field['library'] ?? 'image';
 				$preview = '';
 				foreach ( array_filter( explode( ',', (string) $value ) ) as $attachment_id ) {
+					if ( 0 === strpos( (string) get_post_mime_type( (int) $attachment_id ), 'video/' ) ) {
+						$preview .= '<span class="sdc-media__video" title="' . esc_attr( get_the_title( (int) $attachment_id ) ) . '"><span class="dashicons dashicons-video-alt3"></span></span>';
+						continue;
+					}
 					$src = sdc_attachment_src( (int) $attachment_id, 'thumbnail' );
 					if ( $src ) {
 						$preview .= '<img src="' . esc_url( $src ) . '" alt="">';
 					}
 				}
 				printf(
-					'<div class="sdc-media" data-multiple="1"><input type="hidden" id="%1$s" name="%2$s" value="%3$s"><div class="sdc-media__preview">%4$s</div><button type="button" class="button sdc-media__pick">%5$s</button> <button type="button" class="button-link sdc-media__clear">%6$s</button></div>',
+					'<div class="sdc-media" data-multiple="1" data-library="%7$s"><input type="hidden" id="%1$s" name="%2$s" value="%3$s"><div class="sdc-media__preview">%4$s</div><button type="button" class="button sdc-media__pick">%5$s</button> <button type="button" class="button-link sdc-media__clear">%6$s</button></div>',
 					esc_attr( $id ),
 					esc_attr( $input_name ),
 					esc_attr( $value ),
 					$preview, // Built from escaped parts above.
-					esc_html__( 'Choose images', 'serhandemirel' ),
-					esc_html__( 'Clear', 'serhandemirel' )
+					false !== strpos( $library, 'video' ) ? esc_html__( 'Choose images and videos', 'serhandemirel' ) : esc_html__( 'Choose images', 'serhandemirel' ),
+					esc_html__( 'Clear', 'serhandemirel' ),
+					esc_attr( $library )
 				);
 				break;
 

@@ -22,7 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Tabs and their fields.
  *
  * Field keys: label, type (text, textarea, lines, url, email, checkbox, code,
- * image), i18n, default, help, cap (capability needed to edit).
+ * image, select), options (select), i18n, default, help, cap (capability needed to edit).
+ * A tab may have an intro shown above its fields.
  *
  * @return array<string, array{title: string, fields: array<string, array>}>
  */
@@ -59,6 +60,93 @@ function sd_option_tabs() {
 					'label' => __( 'Keep AI training crawlers out', 'serhandemirel' ),
 					'type'  => 'checkbox',
 					'help'  => __( 'Off (recommended): AI tools may learn from the site, so they know who you are. On: robots.txt asks GPTBot, ClaudeBot, Google-Extended, CCBot and other training crawlers to stay away. AI search and answer bots stay allowed either way.', 'serhandemirel' ),
+				),
+			),
+		),
+		'appearance' => array(
+			'title'  => __( 'Appearance', 'serhandemirel' ),
+			'intro'  => __( 'Choose how the whole site looks. Switching keeps every setting, text and piece of content: both looks read the same ones, and the settings below that start with "Signal" stay saved while Classic is on. Logged in, you can preview a look first from "Look" in the admin bar.', 'serhandemirel' ),
+			'fields' => array(
+				'site_skin'             => array(
+					'label'   => __( 'Site look', 'serhandemirel' ),
+					'type'    => 'select',
+					'options' => sd_skins(),
+					'default' => 'classic',
+					'help'    => __( 'Classic: the original dark design with the particle hero. Signal: a dot grid, lime accents and monospace labels, with brands, projects and topics first, and a day and night mode.', 'serhandemirel' ),
+				),
+				'signal_mode'           => array(
+					'label'   => __( 'Signal: starting mode', 'serhandemirel' ),
+					'type'    => 'select',
+					'options' => array(
+						'system' => __( 'Follow the visitor\'s device', 'serhandemirel' ),
+						'dark'   => __( 'Night', 'serhandemirel' ),
+						'light'  => __( 'Day', 'serhandemirel' ),
+					),
+					'default' => 'system',
+				),
+				'signal_mode_toggle'    => array(
+					'label'   => __( 'Signal: day/night switch in the menu', 'serhandemirel' ),
+					'type'    => 'checkbox',
+					'default' => true,
+					'help'    => __( 'Visitors can switch; the browser remembers their choice.', 'serhandemirel' ),
+				),
+				'signal_hero_video'     => array(
+					'label' => __( 'Signal: hero video', 'serhandemirel' ),
+					'type'  => 'url',
+					'help'  => __( 'A short introduction or a talk: YouTube, Vimeo or a direct .mp4 link. It loads only when played. Empty shows the profile photo.', 'serhandemirel' ),
+				),
+				'signal_hero_poster'    => array(
+					'label' => __( 'Signal: video cover', 'serhandemirel' ),
+					'type'  => 'image',
+					'help'  => __( 'Shown before the video plays. Empty uses YouTube\'s cover, or the profile photo.', 'serhandemirel' ),
+				),
+				'signal_hero_lead'      => array(
+					'label' => __( 'Signal: line under the name', 'serhandemirel' ),
+					'type'  => 'textarea',
+					'i18n'  => true,
+					'help'  => __( 'Empty uses the home page introduction (Hero tab), then the profile\'s short bio.', 'serhandemirel' ),
+				),
+				'signal_ticker'         => array(
+					'label'   => __( 'Signal: news line', 'serhandemirel' ),
+					'type'    => 'checkbox',
+					'default' => true,
+					'help'    => __( 'A moving line under the menu with the newest articles, talks and projects.', 'serhandemirel' ),
+				),
+				'signal_brands_title'   => array(
+					'label'   => __( 'Signal: brands title', 'serhandemirel' ),
+					'type'    => 'text',
+					'i18n'    => true,
+					'default' => __( 'Brands I have worked with', 'serhandemirel' ),
+				),
+				'signal_brands_intro'   => array(
+					'label'   => __( 'Signal: brands text', 'serhandemirel' ),
+					'type'    => 'textarea',
+					'i18n'    => true,
+					'default' => __( 'Each brand opens the projects done with it. The badge says my part: produced, managed or contributed.', 'serhandemirel' ),
+				),
+				'signal_work_title'     => array(
+					'label'   => __( 'Signal: projects title', 'serhandemirel' ),
+					'type'    => 'text',
+					'i18n'    => true,
+					'default' => __( 'Projects', 'serhandemirel' ),
+				),
+				'signal_topics_title'   => array(
+					'label'   => __( 'Signal: topics title', 'serhandemirel' ),
+					'type'    => 'text',
+					'i18n'    => true,
+					'default' => __( 'Topics I speak and write about', 'serhandemirel' ),
+				),
+				'signal_services_title' => array(
+					'label'   => __( 'Signal: services title', 'serhandemirel' ),
+					'type'    => 'text',
+					'i18n'    => true,
+					'default' => __( 'Areas I work in', 'serhandemirel' ),
+				),
+				'signal_contact_title'  => array(
+					'label'   => __( 'Signal: contact title', 'serhandemirel' ),
+					'type'    => 'text',
+					'i18n'    => true,
+					'default' => __( 'Let your project be the next one.', 'serhandemirel' ),
 				),
 			),
 		),
@@ -646,6 +734,9 @@ function sd_sanitize_option( $value, $field ) {
 			return sanitize_email( (string) $value );
 		case 'image':
 			return absint( $value );
+		case 'select':
+			$value = (string) $value;
+			return isset( $field['options'][ $value ] ) ? $value : ( $field['default'] ?? '' );
 		case 'textarea':
 		case 'lines':
 			return sanitize_textarea_field( (string) $value );

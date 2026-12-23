@@ -167,6 +167,25 @@
             });
         });
 
+        // --- Copy a block of text (press kit bios) ---
+        document.querySelectorAll('[data-sd-copy]').forEach(function (btn) {
+            var label = btn.textContent;
+            btn.addEventListener('click', function () {
+                var source = document.querySelector(btn.getAttribute('data-sd-copy'));
+                if (!source) { return; }
+                var text = source.innerText.trim();
+                var done = function () {
+                    btn.textContent = cfg.copiedText || 'Copied';
+                    setTimeout(function () { btn.textContent = label; }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () { window.prompt('', text); });
+                } else {
+                    window.prompt('', text);
+                }
+            });
+        });
+
         // --- Insights: filter the cards on this page while typing ---
         var filterInput = document.querySelector('[data-insights-filter]');
         var grid = document.querySelector('[data-insights-grid]');

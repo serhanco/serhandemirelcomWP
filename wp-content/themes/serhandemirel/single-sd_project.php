@@ -3,7 +3,7 @@
  * Project page as a case study: big title and one-line result, cover with
  * client (or "name withheld"), role and duration, results and how they
  * were measured, challenge / approach / outcome, the page content, a
- * gallery and video, a testimonial, publish and review dates and a
+ * gallery of images and videos, the video players and their transcript, a testimonial, publish and review dates and a
  * full-width link to the next project.
  *
  * @package serhandemirel
@@ -36,6 +36,9 @@ while ( have_posts() ) :
 		}
 	);
 	$sd_next    = sdc_next_project( get_the_ID() );
+	$sd_gallery = sd_gallery_items( $sd_project['gallery'] );
+	$sd_videos  = sd_project_videos( get_the_ID() );
+	$sd_transcript = trim( (string) sdc_get( get_the_ID(), 'video_transcript' ) );
 	$sd_bento   = array( 'md:col-span-4 aspect-[16/10]', 'md:col-span-2 aspect-square md:aspect-auto', 'md:col-span-2 aspect-square', 'md:col-span-4 aspect-[16/10] md:aspect-auto' );
 	?>
 <main id="main" class="relative overflow-hidden">
@@ -79,8 +82,11 @@ while ( have_posts() ) :
         <div class="max-w-7xl mx-auto px-4 md:px-6 mt-12">
             <div class="relative aspect-[16/9] md:aspect-[21/9] rounded-[2rem] overflow-hidden border border-white/10">
                 <?php echo sd_cover_image( get_the_ID(), 'absolute inset-0 w-full h-full object-cover', '(min-width: 1280px) 1232px, 100vw' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup. ?>
-                <?php if ( $sd_project['role'] || $sd_project['client'] || $sd_project['hidden'] || $sd_project['duration'] ) : ?>
+                <?php if ( $sd_project['role'] || $sd_project['client'] || $sd_project['hidden'] || $sd_project['duration'] || $sd_project['involvement_label'] ) : ?>
                 <div class="absolute bottom-4 left-4 right-4 md:bottom-8 md:left-8 flex flex-wrap gap-2">
+                    <?php if ( $sd_project['involvement_label'] ) : ?>
+                    <span class="sd-part px-3 py-1.5 rounded-full bg-white text-black text-xs font-semibold"><?php echo esc_html( $sd_project['involvement_label'] ); ?></span>
+                    <?php endif; ?>
                     <?php if ( $sd_project['hidden'] ) : ?>
                     <span class="px-3 py-1.5 rounded-full bg-black/40 backdrop-blur border border-white/10 text-xs text-white inline-flex items-center gap-1.5"><?php sd_icon_lock(); ?><?php esc_html_e( 'Client name withheld', 'serhandemirel' ); ?></span>
                     <?php elseif ( $sd_project['client'] ) : ?>
@@ -139,24 +145,55 @@ while ( have_posts() ) :
         </div>
         <?php endif; ?>
 
-        <?php if ( $sd_project['gallery'] ) : ?>
+        <?php if ( $sd_gallery ) : ?>
         <section class="max-w-6xl mx-auto px-6 mt-16 grid grid-cols-2 md:grid-cols-6 gap-4" aria-label="<?php esc_attr_e( 'Gallery', 'serhandemirel' ); ?>">
-            <?php foreach ( $sd_project['gallery'] as $sd_i => $sd_image ) : ?>
-            <figure class="col-span-2 <?php echo esc_attr( $sd_bento[ $sd_i % count( $sd_bento ) ] ); ?> relative rounded-3xl overflow-hidden border border-white/10 bg-white/[0.03]">
-                <?php echo wp_get_attachment_image( $sd_image, 'large', false, array( 'class' => 'absolute inset-0 w-full h-full object-cover', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 768px) 66vw, 100vw' ) ); ?>
+            <?php
+            // Images follow the bento pattern; when their number is odd, the
+            // last one runs full width instead of leaving a gap beside it.
+            $sd_image_count = count( array_filter( $sd_gallery, function ( $item ) { return 'video' !== $item['kind']; } ) );
+            $sd_image_no    = 0;
+            ?>
+            <?php foreach ( $sd_gallery as $sd_item ) : ?>
+                <?php if ( 'video' === $sd_item['kind'] ) : ?>
+            <figure class="col-span-2 md:col-span-6 m-0">
+                <?php echo sd_attachment_video_player( $sd_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+                <?php if ( $sd_item['caption'] ) : ?>
+                <figcaption class="mt-3 text-sm text-gray-400"><?php echo esc_html( $sd_item['caption'] ); ?></figcaption>
+                <?php endif; ?>
+            </figure>
+                <?php else : ?>
+            <?php
+            $sd_span = ( $sd_image_count % 2 && $sd_image_no === $sd_image_count - 1 ) ? 'md:col-span-6 aspect-[16/10] md:aspect-[21/9]' : $sd_bento[ $sd_image_no % count( $sd_bento ) ];
+            ++$sd_image_no;
+            ?>
+            <figure class="col-span-2 <?php echo esc_attr( $sd_span ); ?> relative rounded-3xl overflow-hidden border border-white/10 bg-white/[0.03] m-0">
+                <a href="<?php echo esc_url( $sd_item['full'] ); ?>" data-sd-lightbox="project-<?php the_ID(); ?>" data-caption="<?php echo esc_attr( $sd_item['caption'] ); ?>" class="absolute inset-0 block cursor-zoom-in">
+                    <?php echo wp_get_attachment_image( $sd_item['id'], 'large', false, array( 'class' => 'absolute inset-0 w-full h-full object-cover', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 768px) 66vw, 100vw' ) ); ?>
+                    <span class="sr-only"><?php esc_html_e( 'Open full size', 'serhandemirel' ); ?></span>
+                </a>
+            </figure>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </section>
+            <?php sd_enqueue_media_script(); ?>
+        <?php endif; ?>
+
+        <?php if ( $sd_videos ) : ?>
+        <section class="max-w-6xl mx-auto px-6 mt-10 grid gap-6 <?php echo count( $sd_videos ) > 1 ? 'md:grid-cols-2' : ''; ?>" aria-label="<?php esc_attr_e( 'Videos', 'serhandemirel' ); ?>">
+            <?php foreach ( $sd_videos as $sd_video ) : ?>
+            <figure class="m-0">
+                <?php echo sd_video_player( $sd_video ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+                <figcaption class="mt-3 font-semibold text-white"><?php echo esc_html( $sd_video['title'] ); ?></figcaption>
             </figure>
             <?php endforeach; ?>
         </section>
         <?php endif; ?>
 
-        <?php if ( $sd_project['video_url'] ) : ?>
-        <div class="max-w-6xl mx-auto px-6 mt-6">
-            <a href="<?php echo esc_url( $sd_project['video_url'] ); ?>" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-3xl glass p-4 pr-6 hover:bg-white/[0.06] transition-colors">
-                <span class="w-14 h-14 shrink-0 rounded-full bg-white text-black flex items-center justify-center transition-transform group-hover:scale-105" aria-hidden="true"><svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                <span class="font-semibold text-white"><?php esc_html_e( 'Watch the walkthrough', 'serhandemirel' ); ?></span>
-                <span class="ml-auto text-gray-400" aria-hidden="true">↗</span>
-            </a>
-        </div>
+        <?php if ( $sd_transcript ) : ?>
+        <details class="max-w-6xl mx-auto px-6 mt-6 group">
+            <summary class="cursor-pointer inline-flex items-center gap-2 text-gray-300 hover:text-white font-semibold"><?php esc_html_e( 'Transcript', 'serhandemirel' ); ?> <span class="transition-transform group-open:rotate-180" aria-hidden="true">↓</span></summary>
+            <div class="sd-prose mt-4"><?php echo wp_kses_post( wpautop( $sd_transcript ) ); ?></div>
+        </details>
         <?php endif; ?>
 
         <?php if ( $sd_quotes ) : ?>

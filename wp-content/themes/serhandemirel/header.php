@@ -17,4 +17,4 @@
 <?php wp_body_open(); ?>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-black focus:font-semibold"><?php esc_html_e( 'Skip to content', 'serhandemirel' ); ?></a>
 
-<?php get_template_part( 'template-parts/nav' ); ?>
+<?php get_template_part( sd_is_signal() ? 'template-parts/signal/nav' : 'template-parts/nav' ); ?>

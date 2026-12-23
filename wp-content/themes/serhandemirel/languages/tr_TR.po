@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Serhan Demirel 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/serhandemirel\n"
 "POT-Creation-Date: 2026-10-04T13:24:39+00:00\n"
-"PO-Revision-Date: 2026-10-04 13:30+0000\n"
+"PO-Revision-Date: 2026-12-23 21:44+0000\n"
 "Last-Translator: Serhan Demirel\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -1738,3 +1738,479 @@ msgstr ""
 "Alt başlığın altında kim olduğunuzu ve ne yaptığınızı anlatan bir iki cümle."
 " Arama motorları ve yapay zekâ asistanları bunu sizin tanımınız olarak okur."
 " Boş bırakılırsa Profil'deki kısa biyografi kullanılır."
+
+#: functions.php:112
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: inc/fields.php:84
+msgid "My part"
+msgstr "Rolüm"
+
+#: inc/fields.php:89
+msgid ""
+"Shown as a badge on the card and the page, and used by the \"Produced / "
+"Managed / Contributed\" filter and the brand wall."
+msgstr ""
+"Kartta ve sayfada rozet olarak görünür; \"Ürettim / Yönettim / Yer aldım\" "
+"filtresinde ve marka duvarında kullanılır."
+
+#: inc/fields.php:96
+msgid ""
+"Images and uploaded videos for the project page, in this order. Give every "
+"image alt text in the media library; a caption is shown in the full-screen "
+"viewer."
+msgstr ""
+"Proje sayfasındaki görseller ve yüklenen videolar, bu sırayla. Her görsele "
+"ortam kütüphanesinde alternatif metin verin; açıklama tam ekran "
+"görüntüleyicide gösterilir."
+
+#: inc/fields.php:99 single-sd_project.php:182
+msgid "Videos"
+msgstr "Videolar"
+
+#: inc/fields.php:103
+msgid ""
+"One per line, as \"address | title\": YouTube, Vimeo or a direct .mp4 link. "
+"They play on the page and are listed for video search."
+msgstr ""
+"Her satıra bir tane, \"adres | başlık\" biçiminde: YouTube, Vimeo ya da "
+"doğrudan .mp4 bağlantısı. Sayfada oynar ve video aramaları için listelenir."
+
+#: inc/fields.php:190
+msgid ""
+"Older single-video field: it plays first, before the \"Videos\" list in "
+"Project details."
+msgstr ""
+"Eski tek video alanı: Proje ayrıntılarındaki \"Videolar\" listesinden önce, "
+"ilk sırada oynar."
+
+#: inc/fields.php:193
+msgid "Video transcript"
+msgstr "Video dökümü"
+
+#: inc/fields.php:196
+msgid ""
+"What is said in the videos. Shown under them in a \"Transcript\" panel, so "
+"search engines and AI assistants can read it."
+msgstr ""
+"Videolarda söylenenler. Videoların altında \"Döküm\" panelinde gösterilir; "
+"böylece arama motorları ve yapay zekâ asistanları da okuyabilir."
+
+#: inc/meta-boxes.php:171
+msgid "Choose images and videos"
+msgstr "Görsel ve video seç"
+
+#: inc/options.php:67
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: inc/options.php:68
+msgid ""
+"Choose how the whole site looks. Switching keeps every setting, text and "
+"piece of content: both looks read the same ones, and the settings below that"
+" start with \"Signal\" stay saved while Classic is on. Logged in, you can "
+"preview a look first from \"Look\" in the admin bar."
+msgstr ""
+"Sitenin tamamının nasıl görüneceğini seçin. Görünüm değiştirmek hiçbir "
+"ayarı, metni ya da içeriği silmez: iki görünüm de aynılarını okur ve aşağıda"
+" \"Sinyal\" ile başlayan ayarlar Klasik açıkken de kayıtlı kalır. Giriş "
+"yapmışken, yönetim çubuğundaki \"Görünüm\" menüsünden önce "
+"önizleyebilirsiniz."
+
+#: inc/options.php:71
+msgid "Site look"
+msgstr "Site görünümü"
+
+#: inc/options.php:75
+msgid ""
+"Classic: the original dark design with the particle hero. Signal: a dot "
+"grid, lime accents and monospace labels, with brands, projects and topics "
+"first, and a day and night mode."
+msgstr ""
+"Klasik: parçacıklı girişi olan özgün koyu tasarım. Sinyal: nokta ızgara, "
+"limon yeşili vurgular ve eş aralıklı etiketler; markalar, projeler ve "
+"konular önde, gece ve gündüz moduyla."
+
+#: inc/options.php:78
+msgid "Signal: starting mode"
+msgstr "Sinyal: açılış modu"
+
+#: inc/options.php:81
+msgid "Follow the visitor's device"
+msgstr "Ziyaretçinin cihazına uy"
+
+#: inc/options.php:82
+msgid "Night"
+msgstr "Gece"
+
+#: inc/options.php:83
+msgid "Day"
+msgstr "Gündüz"
+
+#: inc/options.php:88
+msgid "Signal: day/night switch in the menu"
+msgstr "Sinyal: menüde gece/gündüz düğmesi"
+
+#: inc/options.php:91
+msgid "Visitors can switch; the browser remembers their choice."
+msgstr "Ziyaretçiler değiştirebilir; tarayıcı seçimlerini hatırlar."
+
+#: inc/options.php:94
+msgid "Signal: hero video"
+msgstr "Sinyal: giriş videosu"
+
+#: inc/options.php:96
+msgid ""
+"A short introduction or a talk: YouTube, Vimeo or a direct .mp4 link. It "
+"loads only when played. Empty shows the profile photo."
+msgstr ""
+"Kısa bir tanıtım ya da bir konuşma: YouTube, Vimeo veya doğrudan .mp4 "
+"bağlantısı. Yalnızca oynatılınca yüklenir. Boşsa profil fotoğrafı görünür."
+
+#: inc/options.php:99
+msgid "Signal: video cover"
+msgstr "Sinyal: video kapağı"
+
+#: inc/options.php:101
+msgid ""
+"Shown before the video plays. Empty uses YouTube's cover, or the profile "
+"photo."
+msgstr ""
+"Video oynamadan önce görünür. Boşsa YouTube kapağı ya da profil fotoğrafı "
+"kullanılır."
+
+#: inc/options.php:104
+msgid "Signal: line under the name"
+msgstr "Sinyal: ismin altındaki metin"
+
+#: inc/options.php:107
+msgid ""
+"Empty uses the home page introduction (Hero tab), then the profile's short "
+"bio."
+msgstr ""
+"Boşsa ana sayfa tanıtım metni (Giriş sekmesi), o da yoksa profildeki kısa "
+"biyografi kullanılır."
+
+#: inc/options.php:110
+msgid "Signal: news line"
+msgstr "Sinyal: haber şeridi"
+
+#: inc/options.php:113
+msgid ""
+"A moving line under the menu with the newest articles, talks and projects."
+msgstr ""
+"Menünün altında en yeni yazılar, konuşmalar ve projelerle akan bir şerit."
+
+#: inc/options.php:116
+msgid "Signal: brands title"
+msgstr "Sinyal: markalar başlığı"
+
+#: inc/options.php:122
+msgid "Signal: brands text"
+msgstr "Sinyal: markalar metni"
+
+#: inc/options.php:125
+msgid ""
+"Each brand opens the projects done with it. The badge says my part: "
+"produced, managed or contributed."
+msgstr ""
+"Her marka, onunla yapılan projeleri açar. Rozet rolümü söyler: ürettim, "
+"yönettim ya da yer aldım."
+
+#: inc/options.php:128
+msgid "Signal: projects title"
+msgstr "Sinyal: projeler başlığı"
+
+#: inc/options.php:134
+msgid "Signal: topics title"
+msgstr "Sinyal: konular başlığı"
+
+#: inc/options.php:137
+msgid "Topics I speak and write about"
+msgstr "Üzerine konuştuğum ve yazdığım konular"
+
+#: inc/options.php:140
+msgid "Signal: services title"
+msgstr "Sinyal: hizmetler başlığı"
+
+#: inc/options.php:143
+msgid "Areas I work in"
+msgstr "Çalıştığım alanlar"
+
+#: inc/options.php:146
+msgid "Signal: contact title"
+msgstr "Sinyal: iletişim başlığı"
+
+#: inc/options.php:149
+msgid "Let your project be the next one."
+msgstr "Sıradaki proje sizinki olsun."
+
+#: inc/profile.php:62
+msgid "Press photos"
+msgstr "Basın fotoğrafları"
+
+#: inc/profile.php:65
+msgid ""
+"Photos that event hosts, journalists and podcasts may use, in high "
+"resolution. They appear on the press kit page with a download link, in the "
+"structured data and in the image sitemap. Put your name in each photo's file"
+" name, title and alt text, and the photographer in its caption."
+msgstr ""
+"Etkinlik düzenleyicilerin, gazetecilerin ve podcast'lerin kullanabileceği "
+"yüksek çözünürlüklü fotoğraflar. Basın kiti sayfasında indirme "
+"bağlantısıyla, yapısal veride ve görsel site haritasında yer alırlar. Her "
+"fotoğrafın dosya adına, başlığına ve alternatif metnine adınızı, "
+"açıklamasına fotoğrafçıyı yazın."
+
+#: single-sd_project.php:172
+msgid "Open full size"
+msgstr "Tam boyutta aç"
+
+#: single-sd_project.php:194
+msgid "Transcript"
+msgstr "Döküm"
+
+#: inc/skins.php:27
+msgid "Classic (default)"
+msgstr "Klasik (varsayılan)"
+
+#: inc/skins.php:28
+msgid "Signal"
+msgstr "Sinyal"
+
+#: inc/skins.php:160 template-parts/signal/nav.php:67
+msgid "Switch to day mode"
+msgstr "Gündüz moduna geç"
+
+#: inc/skins.php:161
+msgid "Switch to night mode"
+msgstr "Gece moduna geç"
+
+#: inc/skins.php:193
+msgid "Look: %s"
+msgstr "Görünüm: %s"
+
+#: inc/skins.php:193
+msgid "preview"
+msgstr "önizleme"
+
+#: inc/skins.php:203
+msgid "Preview %s"
+msgstr "%s önizle"
+
+#: inc/skins.php:213
+msgid "End preview"
+msgstr "Önizlemeyi bitir"
+
+#: inc/skins.php:222
+msgid "Change the look of the site…"
+msgstr "Sitenin görünümünü değiştir…"
+
+#: inc/skins.php:256 template-parts/signal/front.php:239
+msgid "Article"
+msgstr "Yazı"
+
+#: inc/media.php:145
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] "%d görsel"
+msgstr[1] "%d görsel"
+
+#: inc/media.php:149
+msgid "%d video"
+msgid_plural "%d videos"
+msgstr[0] "%d video"
+msgstr[1] "%d video"
+
+#: inc/media.php:168
+msgid "Previous image"
+msgstr "Önceki görsel"
+
+#: inc/media.php:169
+msgid "Next image"
+msgstr "Sonraki görsel"
+
+#: inc/media.php:203
+msgid "Play video: %s"
+msgstr "Videoyu oynat: %s"
+
+#: inc/portfolio.php:22
+msgctxt "my part in a project"
+msgid "Produced"
+msgstr "Ürettim"
+
+#: inc/portfolio.php:23
+msgctxt "my part in a project"
+msgid "Managed"
+msgstr "Yönettim"
+
+#: inc/portfolio.php:24
+msgctxt "my part in a project"
+msgid "Contributed"
+msgstr "Yer aldım"
+
+#: inc/portfolio.php:26
+msgid "— Not set —"
+msgstr "— Seçilmedi —"
+
+#: template-press.php:40
+msgid "One line"
+msgstr "Tek satır"
+
+#: template-press.php:41
+msgid "Short bio"
+msgstr "Kısa biyografi"
+
+#: template-press.php:52
+msgid "Based in"
+msgstr "Yaşadığı yer"
+
+#: template-press.php:55
+msgid "Also known as"
+msgstr "Diğer adları"
+
+#: template-press.php:69
+msgid "%s: press kit"
+msgstr "%s: basın kiti"
+
+#: template-press.php:72
+msgid ""
+"Bios, photos and facts you may use when you write about me, invite me to "
+"speak or introduce me. Please credit the photographer where a caption names "
+"one."
+msgstr ""
+"Hakkımda yazarken, beni konuşmacı olarak davet ederken ya da sahnede "
+"tanıtırken kullanabileceğiniz biyografiler, fotoğraflar ve bilgiler. "
+"Açıklamada fotoğrafçı adı varsa lütfen belirtin."
+
+#: template-press.php:74
+msgid "Press and speaking requests"
+msgstr "Basın ve konuşma talepleri"
+
+#: template-press.php:76 template-parts/signal/front.php:377
+msgid "Full profile"
+msgstr "Tam profil"
+
+#: template-press.php:83
+msgid "Bios"
+msgstr "Biyografiler"
+
+#: template-press.php:89
+msgid "Copy"
+msgstr "Kopyala"
+
+#: template-press.php:103
+msgid "Photos"
+msgstr "Fotoğraflar"
+
+#: template-press.php:115
+msgid "Download"
+msgstr "İndir"
+
+#: template-press.php:128
+msgid "Facts"
+msgstr "Bilgiler"
+
+#: template-press.php:141
+msgid "Online"
+msgstr "Çevrimiçi"
+
+#: template-press.php:147
+msgid "These are my only official profiles."
+msgstr "Resmî profillerim yalnızca bunlardır."
+
+#: template-press.php:156
+msgid "Last updated %s"
+msgstr "Son güncelleme: %s"
+
+#: template-parts/signal/contact.php:20
+msgid "Press kit"
+msgstr "Basın kiti"
+
+#: template-parts/signal/contact.php:34
+msgid "What do you need?"
+msgstr "Neye ihtiyacınız var?"
+
+#: template-parts/signal/contact.php:62
+msgid "More"
+msgstr "Diğer"
+
+#: template-parts/signal/front.php:65
+msgid "See the projects"
+msgstr "Projeleri gör"
+
+#: template-parts/signal/front.php:76
+msgid "Worked with"
+msgstr "Birlikte çalıştıklarım"
+
+#: template-parts/signal/front.php:95
+msgid "Watch: %s"
+msgstr "İzleyin: %s"
+
+#: template-parts/signal/front.php:139
+msgid "Show all %d brands"
+msgstr "%d markanın tümünü göster"
+
+#: template-parts/signal/front.php:206
+msgid "Filter by my part"
+msgstr "Rolüme göre süz"
+
+#: template-parts/signal/front.php:222
+msgid "No projects with this part on the home page yet."
+msgstr "Ana sayfada bu rolde henüz proje yok."
+
+#: template-parts/signal/front.php:225
+msgid "See the project"
+msgid_plural "See all %d projects"
+msgstr[0] "Projeyi gör"
+msgstr[1] "%d projenin tümünü gör"
+
+#: template-parts/signal/front.php:278
+msgid "All articles"
+msgstr "Tüm yazılar"
+
+#: template-parts/signal/front.php:346
+msgid "Ask about this"
+msgstr "Bununla ilgili sor"
+
+#: template-parts/signal/front.php:365
+msgid "Who is %s?"
+msgstr "%s kimdir?"
+
+#: template-parts/signal/front.php:370
+msgid "Profiles"
+msgstr "Profiller"
+
+#: template-parts/signal/front.php:378
+msgid "Press kit: photos and bio"
+msgstr "Basın kiti: fotoğraflar ve biyografi"
+
+msgid "Brands I have worked with"
+msgstr "Birlikte çalıştığım markalar"
+
+msgid "Latest"
+msgstr "Son eklenenler"
+
+msgid "My role"
+msgstr "Rolüm"
+
+msgid "Talks & press"
+msgstr "Konuşmalar ve basın"
+
+msgid "About"
+msgstr "Hakkımda"
+
+msgid "FAQ"
+msgstr "SSS"
+
+msgid "Glossary"
+msgstr "Sözlük"
+
+msgid "Topics"
+msgstr "Konular"
+
+msgid "%d project"
+msgid_plural "%d projects"
+msgstr[0] "%d proje"
+msgstr[1] "%d proje"

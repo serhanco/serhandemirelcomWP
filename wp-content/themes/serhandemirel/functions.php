@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SD_THEME_VERSION', '1.5.0' );
+define( 'SD_THEME_VERSION', '1.6.0' );
 
 /*
  * Content types, fields, the contact form, profile, structured data,
@@ -32,6 +32,11 @@ require get_template_directory() . '/inc/i18n.php';
 require get_template_directory() . '/inc/subpages.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/staging.php';
+require get_template_directory() . '/inc/media.php';
+require get_template_directory() . '/inc/portfolio.php';
+require get_template_directory() . '/inc/skins.php';
+require get_template_directory() . '/inc/media-sitemap.php';
+require get_template_directory() . '/inc/press.php';
 
 /**
  * After a theme update, rebuild permalinks once so new pages such as
@@ -104,6 +109,7 @@ function sd_enqueue_assets() {
 			'timezone'      => sd_opt( 'timezone' ),
 			'timezoneLabel' => sd_opt( 'timezone_label' ),
 			'copied'        => __( 'Link copied', 'serhandemirel' ),
+			'copiedText'    => __( 'Copied', 'serhandemirel' ),
 			'loading'       => __( 'Loading…', 'serhandemirel' ),
 		)
 	);
@@ -111,7 +117,7 @@ function sd_enqueue_assets() {
 	// The front page alone runs the scroll animations, so inner pages skip
 	// GSAP, ScrollTrigger and Lenis (about 100 KB) and open faster.
 	// Served from the theme, not a CDN: no third-party requests.
-	if ( is_front_page() ) {
+	if ( is_front_page() && ! sd_is_signal() ) {
 		wp_enqueue_script( 'gsap', $uri . '/assets/vendor/gsap.min.js', array(), '3.12.2', true );
 		wp_enqueue_script( 'gsap-scrolltrigger', $uri . '/assets/vendor/ScrollTrigger.min.js', array( 'gsap' ), '3.12.2', true );
 		wp_enqueue_script( 'lenis', $uri . '/assets/vendor/lenis.min.js', array(), '1.1.13', true );

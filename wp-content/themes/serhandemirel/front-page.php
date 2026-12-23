@@ -6,6 +6,12 @@
  */
 
 get_header();
+
+if ( sd_is_signal() ) {
+	get_template_part( 'template-parts/signal/front' );
+	get_footer();
+	return;
+}
 ?>
 <main id="main">
 <?php

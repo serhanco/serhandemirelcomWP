@@ -142,6 +142,8 @@ function sdc_project_data( $post ) {
 		'gallery'    => array_values( array_filter( array_map( 'absint', explode( ',', (string) sdc_get( $post->ID, 'gallery' ) ) ) ) ),
 		'metrics'    => sdc_parse_metrics( sdc_get( $post->ID, 'metrics' ) ),
 		'role'       => (string) sdc_get( $post->ID, 'role' ),
+		'involvement' => (string) sdc_get( $post->ID, 'involvement' ),
+		'involvement_label' => function_exists( 'sd_involvement_label' ) ? sd_involvement_label( (string) sdc_get( $post->ID, 'involvement' ) ) : '',
 		'tools'      => array_values( array_filter( array_map( 'trim', explode( ',', (string) sdc_get( $post->ID, 'tools' ) ) ) ) ),
 		'challenge'  => (string) sdc_get( $post->ID, 'challenge' ),
 		'approach'   => (string) sdc_get( $post->ID, 'approach' ),
