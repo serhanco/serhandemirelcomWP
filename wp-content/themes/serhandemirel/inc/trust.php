@@ -91,6 +91,38 @@ function sdc_dates( $post_id ) {
 }
 
 /**
+ * When a post last changed in a way readers should know about, as an
+ * ISO 8601 date: the "Last reviewed" date when it is later than the
+ * publish date, otherwise the publish date. The visible dates, both
+ * JSON-LD nodes, Open Graph, the sitemap's lastmod, llms.txt and IndexNow
+ * all use this, so a page never reports two different update dates and a
+ * typo fix does not count as an update.
+ *
+ * @param int|WP_Post $post Post or post ID.
+ * @return string
+ */
+function sdc_modified_iso( $post ) {
+	$post = get_post( $post );
+	if ( ! $post ) {
+		return '';
+	}
+	$dates = sdc_dates( $post->ID );
+	return $dates['updated'] ? gmdate( 'c', strtotime( $dates['updated'] . ' 00:00:00 UTC' ) ) : (string) get_post_time( 'c', true, $post );
+}
+
+/**
+ * Number of words in a text, counting letters of every language (PHP's
+ * str_word_count() splits words at ş, ü, é and other non-ASCII letters).
+ *
+ * @param string $text Text or HTML.
+ * @return int
+ */
+function sdc_word_count( $text ) {
+	$text = trim( wp_strip_all_tags( (string) $text ) );
+	return '' === $text ? 0 : count( preg_split( '/\s+/u', $text ) );
+}
+
+/**
  * Whether a post was reviewed in the last 90 days, for "Updated" badges.
  *
  * @param int $post_id Post ID.

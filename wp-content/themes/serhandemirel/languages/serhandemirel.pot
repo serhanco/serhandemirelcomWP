@@ -249,7 +249,9 @@ msgid "Default SEO description"
 msgstr ""
 
 #: inc/options.php:51
-msgid "Serhan Demirel - Digital Solutions Architect specializing in business transformation, scalable digital foundations, and AI & automation."
+msgid ""
+"Serhan Demirel - Digital Solutions Architect specializing in business "
+"transformation, scalable digital foundations, and AI & automation."
 msgstr ""
 
 #: inc/options.php:54
@@ -259,7 +261,7 @@ msgstr ""
 #: inc/options.php:56
 msgid ""
 "Shown when the site is shared on LinkedIn, WhatsApp or X. 1200×630 works "
-"best. Empty uses the SD logo."
+"best. Empty uses the theme's card with your name and title."
 msgstr ""
 
 #: inc/options.php:61
@@ -1318,7 +1320,11 @@ msgid "Short bio (about 50 words)"
 msgstr ""
 
 #: inc/profile.php:46
-msgid "Serhan Demirel is an Istanbul-based digital solutions architect. He helps companies grow through data-driven digital marketing, builds web products and landing pages, automates work with AI, improves search and AI visibility, and trains teams for digital transformation."
+msgid ""
+"Serhan Demirel is an Istanbul-based digital solutions architect. He helps "
+"companies grow through data-driven digital marketing, builds web products "
+"and landing pages, automates work with AI, improves search and AI "
+"visibility, and trains teams for digital transformation."
 msgstr ""
 
 #: inc/profile.php:47
@@ -1380,7 +1386,12 @@ msgid ""
 msgstr ""
 
 #: inc/profile.php:82
-msgid "One topic per line."
+msgid ""
+"One topic per line. To link a topic to the page that defines it, add \" | \""
+" and its address, e.g. \"Search engine optimization | "
+"https://en.wikipedia.org/wiki/Search_engine_optimization\". Search engines "
+"and AI assistants then know exactly which topic you mean; the site shows "
+"only the name."
 msgstr ""
 
 #: inc/profile.php:85
@@ -1575,4 +1586,31 @@ msgstr ""
 #: inc/profile.php
 msgctxt "job title"
 msgid "Digital Solutions Architect"
+msgstr ""
+
+#: template-parts/expertise.php
+msgid "Previous"
+msgstr ""
+
+#: template-parts/expertise.php
+msgid "Next"
+msgstr ""
+
+#: header.php
+msgid "Skip to content"
+msgstr ""
+
+#: inc/options.php
+msgid "Introduction"
+msgstr ""
+
+#: inc/options.php
+msgid "Show the introduction"
+msgstr ""
+
+#: inc/options.php
+msgid ""
+"One or two sentences under the subtitle that say who you are and what you "
+"do. Search engines and AI assistants read it as the definition of you. Empty"
+" uses the short bio from Profile."
 msgstr ""

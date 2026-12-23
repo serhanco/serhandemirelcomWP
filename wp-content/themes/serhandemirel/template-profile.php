@@ -152,7 +152,7 @@ while ( have_posts() ) :
             <section class="glass rounded-3xl p-7">
                 <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-blue-500 mb-4"><?php esc_html_e( 'Expertise', 'serhandemirel' ); ?></h2>
                 <ul class="flex flex-wrap gap-2">
-                    <?php foreach ( $profile['knows_about'] as $topic ) : ?>
+                    <?php foreach ( sdc_topic_names( $profile['knows_about'] ) as $topic ) : ?>
                     <li class="px-3 py-1.5 rounded-full bg-white/5 text-sm text-gray-300"><?php echo esc_html( $topic ); ?></li>
                     <?php endforeach; ?>
                 </ul>

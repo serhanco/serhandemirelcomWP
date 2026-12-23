@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SD_THEME_VERSION', '1.4.0' );
+define( 'SD_THEME_VERSION', '1.5.0' );
 
 /*
  * Content types, fields, the contact form, profile, structured data,
@@ -41,6 +41,7 @@ function sd_flush_after_update() {
 	if ( get_option( 'sd_theme_version' ) !== SD_THEME_VERSION ) {
 		update_option( 'sd_theme_version', SD_THEME_VERSION );
 		update_option( 'sdc_flush_rewrite', 1 );
+		delete_transient( 'sdc_llms_txt' );
 	}
 }
 add_action( 'init', 'sd_flush_after_update', 99 );
@@ -229,19 +230,24 @@ function sd_head_meta() {
 	<meta property="og:title" content="<?php echo esc_attr( $title ); ?>">
 	<meta property="og:description" content="<?php echo esc_attr( $desc ); ?>">
 	<meta property="og:image" content="<?php echo esc_url( $image ); ?>">
+	<?php if ( $meta['image_alt'] ) : ?>
+	<meta property="og:image:alt" content="<?php echo esc_attr( $meta['image_alt'] ); ?>">
+	<?php endif; ?>
+	<?php if ( $meta['image_width'] ) : ?>
+	<meta property="og:image:width" content="<?php echo esc_attr( $meta['image_width'] ); ?>">
+	<meta property="og:image:height" content="<?php echo esc_attr( $meta['image_height'] ); ?>">
+	<?php endif; ?>
 	<?php if ( 'article' === $meta['type'] ) : ?>
-		<?php $dates = sdc_dates( get_queried_object_id() ); ?>
 	<meta property="article:published_time" content="<?php echo esc_attr( get_post_time( 'c', true, get_queried_object() ) ); ?>">
-	<meta property="article:modified_time" content="<?php echo esc_attr( $dates['updated'] ? gmdate( 'c', strtotime( $dates['updated'] ) ) : get_post_time( 'c', true, get_queried_object() ) ); ?>">
+	<meta property="article:modified_time" content="<?php echo esc_attr( sdc_modified_iso( get_queried_object() ) ); ?>">
 	<meta property="article:author" content="<?php echo esc_attr( sd_author()['name'] ); ?>">
 	<?php endif; ?>
 
 	<!-- Twitter / X -->
-	<meta property="twitter:card" content="summary_large_image">
-	<meta property="twitter:url" content="<?php echo esc_url( $url ); ?>">
-	<meta property="twitter:title" content="<?php echo esc_attr( $title ); ?>">
-	<meta property="twitter:description" content="<?php echo esc_attr( $desc ); ?>">
-	<meta property="twitter:image" content="<?php echo esc_url( $image ); ?>">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="<?php echo esc_attr( $title ); ?>">
+	<meta name="twitter:description" content="<?php echo esc_attr( $desc ); ?>">
+	<meta name="twitter:image" content="<?php echo esc_url( $image ); ?>">
 	<?php
 }
 add_action( 'wp_head', 'sd_head_meta', 1 );

@@ -15,17 +15,17 @@
         <!-- Başlık ve Yönlendirme (Kapsayıcı içinde) -->
         <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12 md:mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
-                <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-purple-500 mb-4"><?php echo esc_html( sd_opt( 'expertise_eyebrow' ) ); ?></h2>
-                <h3 class="text-3xl md:text-5xl font-bold text-white max-w-2xl"><?php echo esc_html( sd_opt( 'expertise_title' ) ); ?></h3>
+                <p class="text-sm font-bold tracking-[0.2em] uppercase text-purple-500 mb-4"><?php echo esc_html( sd_opt( 'expertise_eyebrow' ) ); ?></p>
+                <h2 class="text-3xl md:text-5xl font-bold text-white max-w-2xl"><?php echo esc_html( sd_opt( 'expertise_title' ) ); ?></h2>
             </div>
 
             <!-- Modern Navigation Controls -->
             <div class="flex items-center gap-4 relative z-20 self-end md:self-auto">
-                <button id="scroll-prev" class="w-12 h-12 rounded-full glass flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all duration-300 group cursor-pointer">
-                    <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                <button type="button" id="scroll-prev" aria-controls="expertise-slider" aria-label="<?php esc_attr_e( 'Previous', 'serhandemirel' ); ?>" class="w-12 h-12 rounded-full glass flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all duration-300 group cursor-pointer">
+                    <svg aria-hidden="true" class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <button id="scroll-next" class="w-12 h-12 rounded-full glass flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all duration-300 group cursor-pointer">
-                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button type="button" id="scroll-next" aria-controls="expertise-slider" aria-label="<?php esc_attr_e( 'Next', 'serhandemirel' ); ?>" class="w-12 h-12 rounded-full glass flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all duration-300 group cursor-pointer">
+                    <svg aria-hidden="true" class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </button>
             </div>
         </div>
@@ -47,7 +47,7 @@
                     <div class="w-12 h-12 <?php echo esc_attr( $accent ); ?> rounded-2xl flex items-center justify-center mb-6 shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<?php echo esc_attr( $icon ); ?>"></path></svg>
                     </div>
-                    <h4 class="text-2xl font-bold text-white mb-3"><?php echo esc_html( $card['title'] ); ?></h4>
+                    <h3 class="text-2xl font-bold text-white mb-3"><?php echo esc_html( $card['title'] ); ?></h3>
                     <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow"><?php echo esc_html( $card['description'] ); ?></p>
                     <?php if ( $card['tags'] ) : ?>
                     <div class="flex flex-wrap gap-2 mt-auto">

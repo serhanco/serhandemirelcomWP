@@ -257,8 +257,12 @@ msgid "Default SEO description"
 msgstr "Varsayılan SEO açıklaması"
 
 #: inc/options.php:51
-msgid "Serhan Demirel - Digital Solutions Architect specializing in business transformation, scalable digital foundations, and AI & automation."
-msgstr "Serhan Demirel - İş dönüşümü, ölçeklenebilir dijital altyapılar, yapay zekâ ve otomasyon alanlarında uzman dijital çözüm mimarı."
+msgid ""
+"Serhan Demirel - Digital Solutions Architect specializing in business "
+"transformation, scalable digital foundations, and AI & automation."
+msgstr ""
+"Serhan Demirel - İş dönüşümü, ölçeklenebilir dijital altyapılar, yapay zekâ "
+"ve otomasyon alanlarında uzman dijital çözüm mimarı."
 
 #: inc/options.php:54
 msgid "Sharing image"
@@ -267,10 +271,11 @@ msgstr "Paylaşım görseli"
 #: inc/options.php:56
 msgid ""
 "Shown when the site is shared on LinkedIn, WhatsApp or X. 1200×630 works "
-"best. Empty uses the SD logo."
+"best. Empty uses the theme's card with your name and title."
 msgstr ""
 "Site LinkedIn, WhatsApp veya X'te paylaşıldığında gösterilir. En iyi sonuç "
-"1200×630 boyutuyla alınır. Boş bırakılırsa SD logosu kullanılır."
+"1200×630 boyutuyla alınır. Boş bırakılırsa temanın adınızı ve unvanınızı "
+"gösteren kartı kullanılır."
 
 #: inc/options.php:61
 msgid "Hero"
@@ -1382,8 +1387,17 @@ msgid "Short bio (about 50 words)"
 msgstr "Kısa biyografi (yaklaşık 50 kelime)"
 
 #: inc/profile.php:46
-msgid "Serhan Demirel is an Istanbul-based digital solutions architect. He helps companies grow through data-driven digital marketing, builds web products and landing pages, automates work with AI, improves search and AI visibility, and trains teams for digital transformation."
-msgstr "Serhan Demirel, İstanbul merkezli bir dijital çözüm mimarıdır. Veriye dayalı dijital pazarlamayla şirketlerin büyümesine yardımcı olur, web ürünleri ve açılış sayfaları geliştirir, yapay zekâ ile iş süreçlerini otomatikleştirir, arama ve yapay zekâ görünürlüğünü artırır ve ekipleri dijital dönüşüm için eğitir."
+msgid ""
+"Serhan Demirel is an Istanbul-based digital solutions architect. He helps "
+"companies grow through data-driven digital marketing, builds web products "
+"and landing pages, automates work with AI, improves search and AI "
+"visibility, and trains teams for digital transformation."
+msgstr ""
+"Serhan Demirel, İstanbul merkezli bir dijital çözüm mimarıdır. Veriye dayalı"
+" dijital pazarlamayla şirketlerin büyümesine yardımcı olur, web ürünleri ve "
+"açılış sayfaları geliştirir, yapay zekâ ile iş süreçlerini otomatikleştirir,"
+" arama ve yapay zekâ görünürlüğünü artırır ve ekipleri dijital dönüşüm için "
+"eğitir."
 
 #: inc/profile.php:47
 msgid ""
@@ -1458,8 +1472,18 @@ msgstr ""
 "Kurumsal eğitim"
 
 #: inc/profile.php:82
-msgid "One topic per line."
-msgstr "Her satıra bir konu."
+msgid ""
+"One topic per line. To link a topic to the page that defines it, add \" | \""
+" and its address, e.g. \"Search engine optimization | "
+"https://en.wikipedia.org/wiki/Search_engine_optimization\". Search engines "
+"and AI assistants then know exactly which topic you mean; the site shows "
+"only the name."
+msgstr ""
+"Her satıra bir konu. Bir konuyu onu tanımlayan sayfaya bağlamak için sonuna "
+"\" | \" ve adresini ekleyin, örneğin \"Arama motoru optimizasyonu | "
+"https://tr.wikipedia.org/wiki/Arama_motoru_optimizasyonu\". Böylece arama "
+"motorları ve yapay zekâ asistanları hangi konuyu kastettiğinizi tam olarak "
+"bilir; sitede yalnızca ad görünür."
 
 #: inc/profile.php:85
 msgid "Profile links"
@@ -1684,3 +1708,33 @@ msgstr ""
 msgctxt "job title"
 msgid "Digital Solutions Architect"
 msgstr "Dijital Çözüm Mimarı"
+
+#: template-parts/expertise.php
+msgid "Previous"
+msgstr "Önceki"
+
+#: template-parts/expertise.php
+msgid "Next"
+msgstr "Sonraki"
+
+#: header.php
+msgid "Skip to content"
+msgstr "İçeriğe geç"
+
+#: inc/options.php
+msgid "Introduction"
+msgstr "Tanıtım"
+
+#: inc/options.php
+msgid "Show the introduction"
+msgstr "Tanıtımı göster"
+
+#: inc/options.php
+msgid ""
+"One or two sentences under the subtitle that say who you are and what you "
+"do. Search engines and AI assistants read it as the definition of you. Empty"
+" uses the short bio from Profile."
+msgstr ""
+"Alt başlığın altında kim olduğunuzu ve ne yaptığınızı anlatan bir iki cümle."
+" Arama motorları ve yapay zekâ asistanları bunu sizin tanımınız olarak okur."
+" Boş bırakılırsa Profil'deki kısa biyografi kullanılır."

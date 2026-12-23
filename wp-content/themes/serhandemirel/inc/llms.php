@@ -53,7 +53,7 @@ function sdc_llms_text() {
 		$profile['job_title'] . ( $profile['city'] ? ' · ' . $profile['city'] . ( $profile['country'] ? ', ' . $profile['country'] : '' ) : '' ) . '.',
 	);
 	if ( $profile['knows_about'] ) {
-		$lines[] = 'Areas of expertise: ' . implode( ', ', $profile['knows_about'] ) . '.';
+		$lines[] = 'Areas of expertise: ' . implode( ', ', sdc_topic_names( $profile['knows_about'] ) ) . '.';
 	}
 
 	if ( function_exists( 'pll_the_languages' ) ) {
@@ -169,10 +169,41 @@ function sdc_serve_llms() {
 	if ( ! sdc_is_llms_request() || ! apply_filters( 'sdc_serve_llms', true ) ) {
 		return;
 	}
+	// Built once and kept until content, the profile or theme options change.
+	$text = get_transient( 'sdc_llms_txt' );
+	if ( ! is_string( $text ) || '' === $text ) {
+		$text = sdc_llms_text();
+		set_transient( 'sdc_llms_txt', $text, DAY_IN_SECONDS );
+	}
 	status_header( 200 );
 	header( 'Content-Type: text/plain; charset=utf-8' );
 	header( 'X-Robots-Tag: noindex' );
-	echo sdc_llms_text(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain text.
+	echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain text.
 	exit;
 }
 add_action( 'wp_loaded', 'sdc_serve_llms' );
+
+/**
+ * Drop the cached llms.txt so the next request rebuilds it.
+ */
+function sdc_flush_llms() {
+	delete_transient( 'sdc_llms_txt' );
+}
+foreach ( array( 'save_post', 'deleted_post', 'trashed_post', 'untrashed_post', 'created_term', 'edited_term', 'delete_term', 'switch_theme' ) as $sdc_llms_hook ) {
+	add_action( $sdc_llms_hook, 'sdc_flush_llms' );
+}
+unset( $sdc_llms_hook );
+
+/**
+ * Drop the cached llms.txt when the profile or the theme options change.
+ *
+ * @param string $option Option name.
+ */
+function sdc_flush_llms_option( $option ) {
+	if ( in_array( $option, array( 'sdc_profile', 'sd_theme_options' ), true ) ) {
+		sdc_flush_llms();
+	}
+}
+add_action( 'added_option', 'sdc_flush_llms_option' );
+add_action( 'updated_option', 'sdc_flush_llms_option' );
+add_action( 'deleted_option', 'sdc_flush_llms_option' );

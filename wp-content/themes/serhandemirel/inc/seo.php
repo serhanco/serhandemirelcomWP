@@ -15,14 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Title, description, image and address of the current page, for the
  * description and social tags.
  *
- * @return array{title: string, description: string, image: string, url: string, type: string}
+ * @return array{title: string, description: string, image: string, image_width: int, image_height: int, image_alt: string, url: string, type: string}
  */
 function sd_page_meta() {
-	$title = sd_opt( 'seo_title' );
-	$desc  = sd_opt( 'seo_description' );
-	$image = sd_opt( 'og_image' ) ? (string) wp_get_attachment_image_url( (int) sd_opt( 'og_image' ), 'full' ) : '';
-	$url   = home_url( '/' );
-	$type  = 'website';
+	$title    = sd_opt( 'seo_title' );
+	$desc     = sd_opt( 'seo_description' );
+	$image_id = (int) sd_opt( 'og_image' );
+	$url      = home_url( '/' );
+	$type     = 'website';
 
 	if ( is_singular() && ! is_front_page() ) {
 		$post  = get_queried_object();
@@ -47,9 +47,9 @@ function sd_page_meta() {
 		$desc  = $found ? $found : $desc;
 		$share = (int) sdc_get( $post->ID, 'share_image' );
 		if ( $share ) {
-			$image = (string) wp_get_attachment_image_url( $share, 'full' );
+			$image_id = $share;
 		} elseif ( has_post_thumbnail( $post ) ) {
-			$image = (string) get_the_post_thumbnail_url( $post, 'full' );
+			$image_id = (int) get_post_thumbnail_id( $post );
 		}
 		$url  = (string) get_permalink( $post );
 		$type = 'post' === $post->post_type ? 'article' : 'website';
@@ -80,12 +80,35 @@ function sd_page_meta() {
 		$desc  = sd_opt( 'insights_intro' ) ? sd_opt( 'insights_intro' ) : $desc;
 	}
 
+	// List pages share their canonical address, page number included.
+	$canonical = sd_list_canonical_url();
+	if ( $canonical ) {
+		$url = $canonical;
+	}
+
+	// The chosen image, else the theme's 1200×630 card (name and title on
+	// the site's dark background), which LinkedIn, WhatsApp and X show large.
+	$image = $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : false;
+	if ( $image ) {
+		$alt = trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+	} else {
+		$image = array( get_template_directory_uri() . '/assets/img/og-default.jpg', 1200, 630 );
+		$alt   = '';
+	}
+	if ( '' === $alt && function_exists( 'sdc_get_profile' ) ) {
+		$profile = sdc_get_profile();
+		$alt     = trim( $profile['full_name'] . ', ' . $profile['job_title'], ', ' );
+	}
+
 	return array(
-		'title'       => wp_strip_all_tags( $title ),
-		'description' => trim( wp_strip_all_tags( $desc ) ),
-		'image'       => $image ? $image : get_template_directory_uri() . '/assets/img/SD-logo-300px.webp',
-		'url'         => $url,
-		'type'        => $type,
+		'title'        => wp_strip_all_tags( $title ),
+		'description'  => trim( wp_strip_all_tags( $desc ) ),
+		'image'        => (string) $image[0],
+		'image_width'  => (int) $image[1],
+		'image_height' => (int) $image[2],
+		'image_alt'    => $alt,
+		'url'          => $url,
+		'type'         => $type,
 	);
 }
 
@@ -112,19 +135,163 @@ function sd_seo_document_title( $title ) {
 add_filter( 'pre_get_document_title', 'sd_seo_document_title' );
 
 /**
- * "Hide from search engines": noindex on the page itself.
+ * "Hide from search engines": noindex on the page itself. Tag and date
+ * archives are thin lists of posts that already have a home (Insights and
+ * its categories), so they stay out of the index too; their links are
+ * still followed.
  *
  * @param array $robots Robots directives.
  * @return array
  */
 function sd_noindex_robots( $robots ) {
-	if ( is_singular() && sdc_is_noindex( get_queried_object_id() ) ) {
+	if ( ( is_singular() && sdc_is_noindex( get_queried_object_id() ) ) || is_tag() || is_date() ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}
 	return $robots;
 }
 add_filter( 'wp_robots', 'sd_noindex_robots' );
+
+/**
+ * Address of the current list page (Insights, Work, Services, Glossary,
+ * an industry, a category), with its page number, or empty elsewhere.
+ * WordPress prints a canonical link only on single pages.
+ *
+ * @return string
+ */
+function sd_list_canonical_url() {
+	if ( is_singular() || is_search() || is_404() || is_tag() || is_date() || is_author() ) {
+		return '';
+	}
+	$url = '';
+	if ( is_front_page() && is_home() ) {
+		$url = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+	} elseif ( is_home() ) {
+		$url = (string) sd_insights_url();
+	} elseif ( is_post_type_archive() ) {
+		$post_type = get_query_var( 'post_type' );
+		$post_type = is_array( $post_type ) ? reset( $post_type ) : $post_type;
+		$url       = (string) get_post_type_archive_link( $post_type );
+	} elseif ( is_category() || is_tax() ) {
+		$link = get_term_link( get_queried_object() );
+		$url  = is_wp_error( $link ) ? '' : $link;
+	}
+	$paged = (int) get_query_var( 'paged' );
+	if ( $url && $paged > 1 ) {
+		$url = get_option( 'permalink_structure' ) ? user_trailingslashit( trailingslashit( $url ) . 'page/' . $paged, 'paged' ) : add_query_arg( 'paged', $paged, $url );
+	}
+	return $url;
+}
+
+/**
+ * Canonical link on list pages; an SEO plugin prints its own.
+ */
+function sd_list_canonical() {
+	if ( sd_has_seo_plugin() ) {
+		return;
+	}
+	$url = sd_list_canonical_url();
+	if ( $url ) {
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
+	}
+}
+add_action( 'wp_head', 'sd_list_canonical', 2 );
+
+/**
+ * The author archive (/author/<username>/) repeats Insights and shows the
+ * login name: send it to the About page, or the home page.
+ */
+function sd_redirect_author_archive() {
+	if ( ! is_author() || is_feed() ) {
+		return;
+	}
+	$about = function_exists( 'sd_about_url' ) ? sd_about_url() : '';
+	wp_safe_redirect( $about ? $about : home_url( '/' ), 301 );
+	exit;
+}
+add_action( 'template_redirect', 'sd_redirect_author_archive' );
+
+/**
+ * No user list in the sitemap (it would only list author archives).
+ *
+ * @param WP_Sitemaps_Provider|false $provider Provider.
+ * @param string                     $name     Provider name.
+ * @return WP_Sitemaps_Provider|false
+ */
+function sd_sitemap_skip_users( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'sd_sitemap_skip_users', 10, 2 );
+
+/**
+ * A removed sitemap (users) answers 404. WordPress would otherwise show the
+ * posts page with status 200 at its old address.
+ */
+function sd_sitemap_unknown_404() {
+	$name = (string) get_query_var( 'sitemap' );
+	if ( '' === $name || 'index' === $name || ! function_exists( 'wp_sitemaps_get_server' ) ) {
+		return;
+	}
+	$server = wp_sitemaps_get_server();
+	if ( ! $server->sitemaps_enabled() || $server->registry->get_provider( $name ) ) {
+		return;
+	}
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	nocache_headers();
+}
+add_action( 'template_redirect', 'sd_sitemap_unknown_404', 0 );
+
+/**
+ * Tags are kept out of the index, so out of the sitemap too.
+ *
+ * @param array $taxonomies Taxonomies in the sitemap.
+ * @return array
+ */
+function sd_sitemap_taxonomies( $taxonomies ) {
+	unset( $taxonomies['post_tag'] );
+	return $taxonomies;
+}
+add_filter( 'wp_sitemaps_taxonomies', 'sd_sitemap_taxonomies' );
+
+/**
+ * lastmod for every page in the sitemap, from the same date the page
+ * shows as "Updated" (or its publish date). Bing and Google use it to
+ * decide what to crawl again.
+ *
+ * @param array   $entry Sitemap entry.
+ * @param WP_Post $post  Post.
+ * @return array
+ */
+function sd_sitemap_post_lastmod( $entry, $post ) {
+	$modified = sdc_modified_iso( $post );
+	if ( $modified ) {
+		$entry['lastmod'] = $modified;
+	}
+	return $entry;
+}
+add_filter( 'wp_sitemaps_posts_entry', 'sd_sitemap_post_lastmod', 10, 2 );
+
+/**
+ * lastmod for industry pages, from their own published and reviewed dates.
+ *
+ * @param array  $entry    Sitemap entry.
+ * @param int    $term_id  Term ID.
+ * @param string $taxonomy Taxonomy.
+ * @return array
+ */
+function sd_sitemap_term_lastmod( $entry, $term_id, $taxonomy ) {
+	if ( 'sd_industry' === $taxonomy ) {
+		$date = sdc_term_get( $term_id, 'reviewed_date' );
+		$date = $date ? $date : sdc_term_get( $term_id, 'published_date' );
+		if ( $date && strtotime( $date ) ) {
+			$entry['lastmod'] = gmdate( 'c', strtotime( $date . ' 00:00:00 UTC' ) );
+		}
+	}
+	return $entry;
+}
+add_filter( 'wp_sitemaps_taxonomies_entry', 'sd_sitemap_term_lastmod', 10, 3 );
 
 /**
  * Leave hidden pages out of the sitemap.

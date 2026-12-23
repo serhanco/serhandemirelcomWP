@@ -53,11 +53,17 @@ document.addEventListener("DOMContentLoaded", () => {
             if (chunk.length === 0) break; 
 
             // Generate base HTML for the chunk
-            let chunkHtml = '';
-            chunk.forEach(logo => {
+            // Ekran okuyucular her logoyu bir kez duysun: tekrarlar aria-hidden
+            const logoHtml = (logo, copy) => {
                 const src = LOGO_THEME === 'white' ? logo.white : (logo.color || logo.white);
-                const img = `<img src="${escapeAttr(src)}" alt="${escapeAttr(logo.alt)}" class="h-10 md:h-12 w-auto opacity-40 hover:opacity-100 transition-opacity">`;
-                chunkHtml += logo.url ? `<a href="${escapeAttr(logo.url)}" target="_blank" rel="noopener" class="shrink-0">${img}</a>` : img;
+                const img = `<img src="${escapeAttr(src)}" alt="${copy ? '' : escapeAttr(logo.alt)}" decoding="async" class="h-10 md:h-12 w-auto opacity-40 hover:opacity-100 transition-opacity"${copy ? ' aria-hidden="true"' : ''}>`;
+                return logo.url ? `<a href="${escapeAttr(logo.url)}" target="_blank" rel="noopener" class="shrink-0"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>${img}</a>` : img;
+            };
+            let chunkHtml = '';
+            let copyHtml = '';
+            chunk.forEach(logo => {
+                chunkHtml += logoHtml(logo, false);
+                copyHtml += logoHtml(logo, true);
             });
 
             // To guarantee the infinite loop has no blank gaps,
@@ -69,9 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
             // Multiply the chunk if it's too short to cover the screen
             const multiplier = Math.max(1, Math.ceil(screenWidth / estimatedChunkWidth));
 
-            let originalSetHtml = '';
-            for (let m = 0; m < multiplier; m++) {
-                originalSetHtml += chunkHtml;
+            let originalSetHtml = chunkHtml;
+            let cloneSetHtml = copyHtml;
+            for (let m = 1; m < multiplier; m++) {
+                originalSetHtml += copyHtml;
+                cloneSetHtml += copyHtml;
             }
 
             const rowDiv = document.createElement('div');
@@ -85,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // The container is Original Set + Clone Set (so we duplicate originalSetHtml once)
             // This means translateX(-50%) will shift exactly by Original Set width!
-            rowDiv.innerHTML = originalSetHtml + originalSetHtml;
+            rowDiv.innerHTML = originalSetHtml + cloneSetHtml;
 
             container.appendChild(rowDiv);
         }

@@ -293,7 +293,7 @@ function sdc_read_time( $post_id ) {
 	if ( $minutes ) {
 		return $minutes;
 	}
-	$words = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ) ) );
+	$words = sdc_word_count( (string) get_post_field( 'post_content', $post_id ) );
 	return max( 1, (int) ceil( $words / 200 ) );
 }
 

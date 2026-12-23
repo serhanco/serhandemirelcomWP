@@ -6,7 +6,9 @@
  */
 
 get_header();
-
+?>
+<main id="main">
+<?php
 get_template_part( 'template-parts/hero' );
 get_template_part( 'template-parts/word-slot' );
 foreach ( array( 'expertise', 'brands', 'work', 'insights' ) as $sd_section ) {
@@ -15,5 +17,7 @@ foreach ( array( 'expertise', 'brands', 'work', 'insights' ) as $sd_section ) {
 	}
 }
 get_template_part( 'template-parts/contact' );
-
+?>
+</main>
+<?php
 get_footer();

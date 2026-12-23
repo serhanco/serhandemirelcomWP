@@ -31,6 +31,15 @@
         <p class="text-lg md:text-2xl text-gray-400 font-light max-w-2xl mx-auto">
             <?php echo esc_html( sd_opt( 'hero_subtitle' ) ); ?>
         </p>
+        <?php
+        $sd_intro = sd_opt( 'show_hero_intro' ) ? trim( (string) sd_opt( 'hero_intro' ) ) : '';
+        if ( sd_opt( 'show_hero_intro' ) && '' === $sd_intro && function_exists( 'sdc_get_profile' ) ) {
+			$sd_intro = trim( (string) sdc_get_profile()['short_bio'] );
+        }
+        ?>
+        <?php if ( '' !== $sd_intro ) : ?>
+        <p class="hero-intro mt-6 md:mt-8 text-sm md:text-base text-gray-400 leading-relaxed max-w-xl mx-auto"><?php echo esc_html( $sd_intro ); ?></p>
+        <?php endif; ?>
     </div>
 
     <div class="absolute bottom-12 flex flex-col items-center opacity-60 hero-scroll z-10">

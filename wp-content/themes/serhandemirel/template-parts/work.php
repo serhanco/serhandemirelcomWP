@@ -15,8 +15,8 @@ $filters  = sd_work_filters( $projects );
     <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div>
-                <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-blue-500 mb-4"><?php echo esc_html( sd_opt( 'work_eyebrow' ) ); ?></h2>
-                <h3 class="text-3xl md:text-5xl font-bold text-white"><?php echo esc_html( sd_opt( 'work_title' ) ); ?></h3>
+                <p class="text-sm font-bold tracking-[0.2em] uppercase text-blue-500 mb-4"><?php echo esc_html( sd_opt( 'work_eyebrow' ) ); ?></p>
+                <h2 class="text-3xl md:text-5xl font-bold text-white"><?php echo esc_html( sd_opt( 'work_title' ) ); ?></h2>
             </div>
 
             <?php if ( count( $filters ) > 1 ) : ?>
