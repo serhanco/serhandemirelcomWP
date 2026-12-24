@@ -58,6 +58,12 @@ function sdc_profile_fields() {
 			'type'  => 'image',
 			'help'  => __( 'A square portrait, at least 400×400.', 'serhandemirel' ),
 		),
+		'press_photos'     => array(
+			'label'   => __( 'Press photos', 'serhandemirel' ),
+			'type'    => 'gallery',
+			'library' => 'image',
+			'help'    => __( 'Photos that event hosts, journalists and podcasts may use, in high resolution. They appear on the press kit page with a download link, in the structured data and in the image sitemap. Put your name in each photo\'s file name, title and alt text, and the photographer in its caption.', 'serhandemirel' ),
+		),
 		'city'             => array(
 			'label'   => __( 'City', 'serhandemirel' ),
 			'type'    => 'text',

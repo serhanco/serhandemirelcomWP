@@ -1614,3 +1614,1097 @@ msgid ""
 "do. Search engines and AI assistants read it as the definition of you. Empty"
 " uses the short bio from Profile."
 msgstr ""
+
+#: functions.php:111
+msgid "Link copied"
+msgstr ""
+
+#: functions.php:112
+msgid "Copied"
+msgstr ""
+
+#: functions.php:113
+msgid "Loading…"
+msgstr ""
+
+#: inc/api.php:170
+msgid "Since %s"
+msgstr ""
+
+#: inc/api.php:197
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/api.php:201
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/fields.php:84
+msgid "My part"
+msgstr ""
+
+#: inc/fields.php:89
+msgid ""
+"Shown as a badge on the card and the page, and used by the \"Produced / "
+"Managed / Contributed\" filter and the brand wall."
+msgstr ""
+
+#: inc/fields.php:96
+msgid ""
+"Images and uploaded videos for the project page, in this order. Give every "
+"image alt text in the media library; a caption is shown in the full-screen "
+"viewer."
+msgstr ""
+
+#: inc/fields.php:99 single-sd_project.php:182
+msgid "Videos"
+msgstr ""
+
+#: inc/fields.php:103
+msgid ""
+"One per line, as \"address | title\": YouTube, Vimeo or a direct .mp4 link. "
+"They play on the page and are listed for video search."
+msgstr ""
+
+#: inc/fields.php:113
+msgid "Case study"
+msgstr ""
+
+#: inc/fields.php:118 single-sd_project.php:108
+msgid "Results"
+msgstr ""
+
+#: inc/fields.php:121
+msgid ""
+"One per line, as \"Value | what it measures | note\", e.g. \"+24% | "
+"conversion rate | 90 days after launch\". Empty shows the result metric "
+"above."
+msgstr ""
+
+#: inc/fields.php:124 template-parts/signal/front.php:191
+msgid "My role"
+msgstr ""
+
+#: inc/fields.php:126
+msgid "e.g. \"Strategy, UX, development, analytics\"."
+msgstr ""
+
+#: inc/fields.php:129
+msgid "Tools and platforms"
+msgstr ""
+
+#: inc/fields.php:132
+msgid "Comma separated, e.g. \"Shopify, GA4, HubSpot\"."
+msgstr ""
+
+#: inc/fields.php:135 single-sd_project.php:30
+msgid "Challenge"
+msgstr ""
+
+#: inc/fields.php:140 single-sd_project.php:31
+msgid "Approach"
+msgstr ""
+
+#: inc/fields.php:145 single-sd_project.php:32
+msgid "Outcome"
+msgstr ""
+
+#: inc/fields.php:150
+msgid "Client quote"
+msgstr ""
+
+#: inc/fields.php:152
+msgid ""
+"Only used when no testimonial in Testimonials is linked to this project."
+msgstr ""
+
+#: inc/fields.php:155
+msgid "Quote by"
+msgstr ""
+
+#: inc/fields.php:157
+msgid "e.g. \"Founder, Northwind\"."
+msgstr ""
+
+#: inc/fields.php:160
+msgid "How the results were measured"
+msgstr ""
+
+#: inc/fields.php:162
+msgid ""
+"Shown under the results, e.g. \"GA4 and Shopify, 90 days before vs. after "
+"launch\"."
+msgstr ""
+
+#: inc/fields.php:165
+msgid "Start date"
+msgstr ""
+
+#: inc/fields.php:170
+msgid "End date"
+msgstr ""
+
+#: inc/fields.php:173
+msgid "Empty while the work is ongoing."
+msgstr ""
+
+#: inc/fields.php:176
+msgid "Hide the client name (NDA)"
+msgstr ""
+
+#: inc/fields.php:179
+msgid ""
+"The page shows the location label instead of the name and leaves the brand "
+"logo out."
+msgstr ""
+
+#: inc/fields.php:182
+msgid "Name to show instead"
+msgstr ""
+
+#: inc/fields.php:184
+msgid "Used when the client name is hidden, e.g. \"Private hospital group\"."
+msgstr ""
+
+#: inc/fields.php:187
+msgid "Video"
+msgstr ""
+
+#: inc/fields.php:190
+msgid ""
+"Older single-video field: it plays first, before the \"Videos\" list in "
+"Project details."
+msgstr ""
+
+#: inc/fields.php:193
+msgid "Video transcript"
+msgstr ""
+
+#: inc/fields.php:196
+msgid ""
+"What is said in the videos. Shown under them in a \"Transcript\" panel, so "
+"search engines and AI assistants can read it."
+msgstr ""
+
+#: inc/fields.php:213
+msgid ""
+"A paragraph, or one situation per line (\"A good fit if…\" list when \"Not a"
+" fit if\" is filled in)."
+msgstr ""
+
+#: inc/fields.php:276
+msgid "Not a fit if"
+msgstr ""
+
+#: inc/fields.php:279
+msgid "One per line. Shown beside \"Who it is for\"."
+msgstr ""
+
+#: inc/fields.php:284
+msgid "e.g. \"English, Turkish\"."
+msgstr ""
+
+#: inc/fields.php:287
+msgid "Call booking link"
+msgstr ""
+
+#: inc/fields.php:290
+msgid ""
+"Cal.com or Calendly. Empty uses the booking link on the Profile screen."
+msgstr ""
+
+#: inc/fields.php:373
+msgid "Relationship"
+msgstr ""
+
+#: inc/fields.php:379
+msgid "Employer"
+msgstr ""
+
+#: inc/fields.php:380
+msgid "Partner"
+msgstr ""
+
+#: inc/fields.php:381
+msgid "Training client"
+msgstr ""
+
+#: inc/fields.php:385
+msgid "Years"
+msgstr ""
+
+#: inc/fields.php:388
+msgid "e.g. \"2021–2024\"."
+msgstr ""
+
+#: inc/fields.php:391
+msgid "Legal name"
+msgstr ""
+
+#: inc/fields.php:399
+msgid "One URL per line: LinkedIn company page, Wikipedia, Wikidata."
+msgstr ""
+
+#: inc/fields.php:422
+msgid "Answer-first blocks"
+msgstr ""
+
+#: inc/fields.php:427
+msgid "Key takeaways"
+msgstr ""
+
+#: inc/fields.php:430
+msgid ""
+"Three to five short points, one per line. Shown in a box above the article."
+msgstr ""
+
+#: inc/fields.php:439 inc/fields.php:668 inc/fields.php:711
+msgid "Related service"
+msgstr ""
+
+#: inc/fields.php:443
+msgid "Shown beside the article as a link to the service page."
+msgstr ""
+
+#: inc/fields.php:446
+msgid "Question this post answers"
+msgstr ""
+
+#: inc/fields.php:448
+msgid ""
+"One question, as a reader would type it. Shown above the title and listed in"
+" llms.txt."
+msgstr ""
+
+#: inc/fields.php:451
+msgid "Format"
+msgstr ""
+
+#: inc/fields.php:457
+msgid "Guide"
+msgstr ""
+
+#: inc/fields.php:458
+msgid "How-to"
+msgstr ""
+
+#: inc/fields.php:459
+msgid "Comparison"
+msgstr ""
+
+#: inc/fields.php:460
+msgid "Opinion"
+msgstr ""
+
+#: inc/fields.php:461
+msgid "Case note"
+msgstr ""
+
+#: inc/fields.php:465
+msgid "From my work: project"
+msgstr ""
+
+#: inc/fields.php:471
+msgid "From my work: one sentence"
+msgstr ""
+
+#: inc/fields.php:473
+msgid ""
+"Where you applied this yourself, e.g. \"I used this checklist on Ledgerly; "
+"sign-ups tripled in nine months.\""
+msgstr ""
+
+#: inc/fields.php:476
+msgid "Glossary terms"
+msgstr ""
+
+#: inc/fields.php:484
+msgid "Sources, updates and search"
+msgstr ""
+
+#: inc/fields.php:492
+msgid ""
+"Set it when you check or change the content itself, not for a typo. Shown as"
+" \"Updated\" and used as the modified date for search engines."
+msgstr ""
+
+#: inc/fields.php:495
+msgid "What changed"
+msgstr ""
+
+#: inc/fields.php:497
+msgid ""
+"One line shown beside the updated date, e.g. \"2026 prices and two new "
+"questions.\""
+msgstr ""
+
+#: inc/fields.php:500
+msgid "Sources"
+msgstr ""
+
+#: inc/fields.php:503
+msgid ""
+"One per line, as \"Title | URL | publisher and year\". Shown as a numbered "
+"list; link to them in the text as [1], [2]."
+msgstr ""
+
+#: inc/fields.php:506
+msgid "Search title"
+msgstr ""
+
+#: inc/fields.php:508
+msgid ""
+"About 60 characters. Empty uses the page title. Ignored when an SEO plugin "
+"is active."
+msgstr ""
+
+#: inc/fields.php:511
+msgid "Search description"
+msgstr ""
+
+#: inc/fields.php:514
+msgid "About 155 characters. Empty uses the summary."
+msgstr ""
+
+#: inc/fields.php:517
+msgid "Share image"
+msgstr ""
+
+#: inc/fields.php:520
+msgid "1200×630. Empty uses the featured image."
+msgstr ""
+
+#: inc/fields.php:523
+msgid "Hide from search engines"
+msgstr ""
+
+#: inc/fields.php:526
+msgid ""
+"For thank-you or campaign pages. Also leaves the page out of the sitemap and"
+" llms.txt."
+msgstr ""
+
+#: inc/fields.php:531
+msgid "Testimonial"
+msgstr ""
+
+#: inc/fields.php:536
+msgid "Quote"
+msgstr ""
+
+#: inc/fields.php:539
+msgid "One to three sentences, in the client's words. A number helps."
+msgstr ""
+
+#: inc/fields.php:557
+msgid "Company name"
+msgstr ""
+
+#: inc/fields.php:560
+msgid "When the company is not in Brands."
+msgstr ""
+
+#: inc/fields.php:566
+msgid "Square. Empty shows initials."
+msgstr ""
+
+#: inc/fields.php:569
+msgid "LinkedIn profile"
+msgstr ""
+
+#: inc/fields.php:572
+msgid "Lets readers check that the person is real."
+msgstr ""
+
+#: inc/fields.php:581
+msgid "Show on these service pages"
+msgstr ""
+
+#: inc/fields.php:587 inc/fields.php:628
+msgid "Date"
+msgstr ""
+
+#: inc/fields.php:592
+msgid "The client agreed to publish this"
+msgstr ""
+
+#: inc/fields.php:595
+msgid "Unticked testimonials are not shown anywhere."
+msgstr ""
+
+#: inc/fields.php:600
+msgid "Talk, training or press details"
+msgstr ""
+
+#: inc/fields.php:605
+msgid "Type"
+msgstr ""
+
+#: inc/fields.php:612
+msgid "Event, programme or publication"
+msgstr ""
+
+#: inc/fields.php:616
+msgid "Organiser"
+msgstr ""
+
+#: inc/fields.php:622
+msgid "Do not name the organiser"
+msgstr ""
+
+#: inc/fields.php:625
+msgid ""
+"For corporate trainings under NDA; the event line describes it instead."
+msgstr ""
+
+#: inc/fields.php:633
+msgid "Place"
+msgstr ""
+
+#: inc/fields.php:635
+msgid "City, or \"Online\"."
+msgstr ""
+
+#: inc/fields.php:643
+msgid "Participants"
+msgstr ""
+
+#: inc/fields.php:648
+msgid "Event or article link"
+msgstr ""
+
+#: inc/fields.php:653
+msgid "Video or recording"
+msgstr ""
+
+#: inc/fields.php:658
+msgid "Slides"
+msgstr ""
+
+#: inc/fields.php:663
+msgid "Length (minutes)"
+msgstr ""
+
+#: inc/fields.php:676
+msgid "Definition"
+msgstr ""
+
+#: inc/fields.php:681
+msgid "Short definition (25–40 words)"
+msgstr ""
+
+#: inc/fields.php:684
+msgid ""
+"One sentence that starts with the term, e.g. \"Generative Engine "
+"Optimization (GEO) is…\". AI assistants quote this sentence."
+msgstr ""
+
+#: inc/fields.php:687
+msgid "Also called"
+msgstr ""
+
+#: inc/fields.php:690
+msgid "One per line: abbreviations, spellings, the term in other languages."
+msgstr ""
+
+#: inc/fields.php:693
+msgid "From the field"
+msgstr ""
+
+#: inc/fields.php:696
+msgid "A short example from your own work."
+msgstr ""
+
+#: inc/fields.php:699
+msgid "Example project"
+msgstr ""
+
+#: inc/fields.php:705
+msgid "Related terms"
+msgstr ""
+
+#: inc/fields.php:783
+msgid "About service"
+msgstr ""
+
+#: inc/fields.php:787
+msgid "Found via"
+msgstr ""
+
+#: inc/fields.php:792
+msgid "Came from"
+msgstr ""
+
+#: inc/fields.php:796
+msgid "Consent given"
+msgstr ""
+
+#: inc/meta-boxes.php:131
+msgid "Nothing to choose yet."
+msgstr ""
+
+#: inc/meta-boxes.php:171
+msgid "Choose images and videos"
+msgstr ""
+
+#: inc/options.php:60
+msgid "Keep AI training crawlers out"
+msgstr ""
+
+#: inc/options.php:62
+msgid ""
+"Off (recommended): AI tools may learn from the site, so they know who you "
+"are. On: robots.txt asks GPTBot, ClaudeBot, Google-Extended, CCBot and other"
+" training crawlers to stay away. AI search and answer bots stay allowed "
+"either way."
+msgstr ""
+
+#: inc/options.php:67
+msgid "Appearance"
+msgstr ""
+
+#: inc/options.php:68
+msgid ""
+"Choose how the whole site looks. Switching keeps every setting, text and "
+"piece of content: both looks read the same ones, and the settings below that"
+" start with \"Signal\" stay saved while Classic is on. Logged in, you can "
+"preview a look first from \"Look\" in the admin bar."
+msgstr ""
+
+#: inc/options.php:71
+msgid "Site look"
+msgstr ""
+
+#: inc/options.php:75
+msgid ""
+"Classic: the original dark design with the particle hero. Signal: a dot "
+"grid, lime accents and monospace labels, with brands, projects and topics "
+"first, and a day and night mode."
+msgstr ""
+
+#: inc/options.php:78
+msgid "Signal: starting mode"
+msgstr ""
+
+#: inc/options.php:81
+msgid "Follow the visitor's device"
+msgstr ""
+
+#: inc/options.php:82
+msgid "Night"
+msgstr ""
+
+#: inc/options.php:83
+msgid "Day"
+msgstr ""
+
+#: inc/options.php:88
+msgid "Signal: day/night switch in the menu"
+msgstr ""
+
+#: inc/options.php:91
+msgid "Visitors can switch; the browser remembers their choice."
+msgstr ""
+
+#: inc/options.php:94
+msgid "Signal: hero video"
+msgstr ""
+
+#: inc/options.php:96
+msgid ""
+"A short introduction or a talk: YouTube, Vimeo or a direct .mp4 link. It "
+"loads only when played. Empty shows the profile photo."
+msgstr ""
+
+#: inc/options.php:99
+msgid "Signal: video cover"
+msgstr ""
+
+#: inc/options.php:101
+msgid ""
+"Shown before the video plays. Empty uses YouTube's cover, or the profile "
+"photo."
+msgstr ""
+
+#: inc/options.php:104
+msgid "Signal: line under the name"
+msgstr ""
+
+#: inc/options.php:107
+msgid ""
+"Empty uses the home page introduction (Hero tab), then the profile's short "
+"bio."
+msgstr ""
+
+#: inc/options.php:110
+msgid "Signal: news line"
+msgstr ""
+
+#: inc/options.php:113
+msgid ""
+"A moving line under the menu with the newest articles, talks and projects."
+msgstr ""
+
+#: inc/options.php:116
+msgid "Signal: brands title"
+msgstr ""
+
+#: inc/options.php:119
+msgid "Brands I have worked with"
+msgstr ""
+
+#: inc/options.php:122
+msgid "Signal: brands text"
+msgstr ""
+
+#: inc/options.php:125
+msgid ""
+"Each brand opens the projects done with it. The badge says my part: "
+"produced, managed or contributed."
+msgstr ""
+
+#: inc/options.php:128
+msgid "Signal: projects title"
+msgstr ""
+
+#: inc/options.php:134
+msgid "Signal: topics title"
+msgstr ""
+
+#: inc/options.php:137
+msgid "Topics I speak and write about"
+msgstr ""
+
+#: inc/options.php:140
+msgid "Signal: services title"
+msgstr ""
+
+#: inc/options.php:143
+msgid "Areas I work in"
+msgstr ""
+
+#: inc/options.php:146
+msgid "Signal: contact title"
+msgstr ""
+
+#: inc/options.php:149
+msgid "Let your project be the next one."
+msgstr ""
+
+#: inc/options.php:292
+msgid "Insights page: intro"
+msgstr ""
+
+#: inc/options.php:295
+msgid ""
+"Short, practical writing on AI visibility, performance, analytics and "
+"growth."
+msgstr ""
+
+#: inc/options.php:298
+msgid "Newsletter sign-up link"
+msgstr ""
+
+#: inc/options.php:300
+msgid ""
+"A sign-up page on your newsletter service (Substack, Mailchimp, Beehiiv…). "
+"When set, the Insights page shows a newsletter card."
+msgstr ""
+
+#: inc/options.php:303
+msgid "Newsletter card: heading"
+msgstr ""
+
+#: inc/options.php:306
+msgid "Get the next note in your inbox."
+msgstr ""
+
+#: inc/options.php:309
+msgid "FAQ page: first group title"
+msgstr ""
+
+#: inc/options.php:312
+msgid "Working together"
+msgstr ""
+
+#: inc/options.php:315
+msgid "FAQ page: general questions"
+msgstr ""
+
+#: inc/options.php:318
+msgid ""
+"Questions that belong to no single page: how to start, pricing, contracts. A"
+" question on one line, its answer on the next lines, an empty line between "
+"pairs. The FAQ page adds the questions from every service page, industry, "
+"insight and glossary term below these."
+msgstr ""
+
+#: inc/options.php:321
+msgid "Glossary page: intro"
+msgstr ""
+
+#: inc/options.php:324
+msgid ""
+"Short definitions of the terms I use with clients. Each one is reviewed at "
+"least once a year."
+msgstr ""
+
+#: inc/options.php:327
+msgid "Talks page: intro"
+msgstr ""
+
+#: inc/options.php:330
+msgid ""
+"Where I have spoken, taught and been quoted. Want me at your event or in "
+"your team?"
+msgstr ""
+
+#: inc/options.php:455
+msgid "Ask \"How did you find me?\""
+msgstr ""
+
+#: inc/options.php:458
+msgid ""
+"An optional choice under the message. Shows which visitors come from Google,"
+" ChatGPT and other AI assistants, LinkedIn or referrals: analytics misses "
+"most AI visits."
+msgstr ""
+
+#: inc/options.php:461
+msgid "Privacy notice link"
+msgstr ""
+
+#: inc/options.php:463
+msgid ""
+"Linked from the consent box under the form (KVKK / GDPR). Empty uses the "
+"privacy page from Settings → Privacy."
+msgstr ""
+
+#: inc/profile.php:62
+msgid "Press photos"
+msgstr ""
+
+#: inc/profile.php:65
+msgid ""
+"Photos that event hosts, journalists and podcasts may use, in high "
+"resolution. They appear on the press kit page with a download link, in the "
+"structured data and in the image sitemap. Put your name in each photo's file"
+" name, title and alt text, and the photographer in its caption."
+msgstr ""
+
+#: inc/profile.php:113
+msgid ""
+"One per line, as \"Name | issuer | year | link\", e.g. \"Google Ads Search "
+"Certification | Google | 2025\". Only the name is required."
+msgstr ""
+
+#: inc/profile.php:116
+msgid "Awards"
+msgstr ""
+
+#: inc/profile.php:119
+msgid "One per line, as \"Award | year\"."
+msgstr ""
+
+#: inc/profile.php:122
+msgid "Memberships"
+msgstr ""
+
+#: inc/profile.php:124
+msgid "Professional bodies, one per line, as \"Organisation | since year\"."
+msgstr ""
+
+#: inc/profile.php:127
+msgid "Working in digital since (year)"
+msgstr ""
+
+#: inc/profile.php:129
+msgid "Shows \"12 years in digital\" in the author box and on the profile page."
+msgstr ""
+
+#: inc/profile.php:132
+msgid "Numbers on the profile page"
+msgstr ""
+
+#: inc/profile.php:135
+msgid ""
+"Up to four lines as \"Number | what it counts\", e.g. \"60+ | projects "
+"shipped\". Empty counts years, projects, industries and talks for you."
+msgstr ""
+
+#: inc/profile.php:138
+msgid "Booking link"
+msgstr ""
+
+#: inc/profile.php:140
+msgid ""
+"A Calendly or Cal.com link for a short call. Adds a \"Book a 15-min call\" "
+"button to the profile and service pages."
+msgstr ""
+
+#: inc/schema.php:560 inc/schema.php:603 template-parts/contact.php:83
+msgid "Glossary"
+msgstr ""
+
+#: single-sd_project.php:91
+msgid "Client name withheld"
+msgstr ""
+
+#: single-sd_project.php:96
+msgid "Role: %s"
+msgstr ""
+
+#: single-sd_project.php:172
+msgid "Open full size"
+msgstr ""
+
+#: single-sd_project.php:194
+msgid "Transcript"
+msgstr ""
+
+#: single-sd_project.php:222
+msgid "Next project"
+msgstr ""
+
+#: template-parts/contact.php:82 template-parts/signal/contact.php:21
+msgid "FAQ"
+msgstr ""
+
+#: template-parts/contact.php:84 template-parts/signal/contact.php:23
+#: template-parts/signal/front.php:279
+msgid "Talks & press"
+msgstr ""
+
+#: inc/skins.php:27
+msgid "Classic (default)"
+msgstr ""
+
+#: inc/skins.php:28
+msgid "Signal"
+msgstr ""
+
+#: inc/skins.php:160 template-parts/signal/nav.php:67
+msgid "Switch to day mode"
+msgstr ""
+
+#: inc/skins.php:161
+msgid "Switch to night mode"
+msgstr ""
+
+#: inc/skins.php:193
+msgid "Look: %s"
+msgstr ""
+
+#: inc/skins.php:193
+msgid "preview"
+msgstr ""
+
+#: inc/skins.php:203
+msgid "Preview %s"
+msgstr ""
+
+#: inc/skins.php:213
+msgid "End preview"
+msgstr ""
+
+#: inc/skins.php:222
+msgid "Change the look of the site…"
+msgstr ""
+
+#: inc/skins.php:256 template-parts/signal/front.php:239
+msgid "Article"
+msgstr ""
+
+#: inc/media.php:145
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/media.php:149
+msgid "%d video"
+msgid_plural "%d videos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/media.php:168
+msgid "Previous image"
+msgstr ""
+
+#: inc/media.php:169
+msgid "Next image"
+msgstr ""
+
+#: inc/media.php:203
+msgid "Play video: %s"
+msgstr ""
+
+#: inc/portfolio.php:22
+msgctxt "my part in a project"
+msgid "Produced"
+msgstr ""
+
+#: inc/portfolio.php:23
+msgctxt "my part in a project"
+msgid "Managed"
+msgstr ""
+
+#: inc/portfolio.php:24
+msgctxt "my part in a project"
+msgid "Contributed"
+msgstr ""
+
+#: inc/portfolio.php:26
+msgid "— Not set —"
+msgstr ""
+
+#: template-press.php:40
+msgid "One line"
+msgstr ""
+
+#: template-press.php:41
+msgid "Short bio"
+msgstr ""
+
+#: template-press.php:52
+msgid "Based in"
+msgstr ""
+
+#: template-press.php:54
+msgid "Topics"
+msgstr ""
+
+#: template-press.php:55
+msgid "Also known as"
+msgstr ""
+
+#: template-press.php:69
+msgid "%s: press kit"
+msgstr ""
+
+#: template-press.php:72
+msgid ""
+"Bios, photos and facts you may use when you write about me, invite me to "
+"speak or introduce me. Please credit the photographer where a caption names "
+"one."
+msgstr ""
+
+#: template-press.php:74
+msgid "Press and speaking requests"
+msgstr ""
+
+#: template-press.php:76 template-parts/signal/front.php:377
+msgid "Full profile"
+msgstr ""
+
+#: template-press.php:83
+msgid "Bios"
+msgstr ""
+
+#: template-press.php:89
+msgid "Copy"
+msgstr ""
+
+#: template-press.php:103
+msgid "Photos"
+msgstr ""
+
+#: template-press.php:115
+msgid "Download"
+msgstr ""
+
+#: template-press.php:128
+msgid "Facts"
+msgstr ""
+
+#: template-press.php:141
+msgid "Online"
+msgstr ""
+
+#: template-press.php:147
+msgid "These are my only official profiles."
+msgstr ""
+
+#: template-press.php:156
+msgid "Last updated %s"
+msgstr ""
+
+#: template-parts/signal/contact.php:19 template-parts/signal/front.php:365
+msgid "About"
+msgstr ""
+
+#: template-parts/signal/contact.php:20
+msgid "Press kit"
+msgstr ""
+
+#: template-parts/signal/contact.php:34
+msgid "What do you need?"
+msgstr ""
+
+#: template-parts/signal/contact.php:62
+msgid "More"
+msgstr ""
+
+#: template-parts/signal/front.php:65
+msgid "See the projects"
+msgstr ""
+
+#: template-parts/signal/front.php:76
+msgid "Worked with"
+msgstr ""
+
+#: template-parts/signal/front.php:95
+msgid "Watch: %s"
+msgstr ""
+
+#: template-parts/signal/front.php:126
+msgid "%d project"
+msgid_plural "%d projects"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/signal/front.php:139
+msgid "Show all %d brands"
+msgstr ""
+
+#: template-parts/signal/front.php:206
+msgid "Filter by my part"
+msgstr ""
+
+#: template-parts/signal/front.php:222
+msgid "No projects with this part on the home page yet."
+msgstr ""
+
+#: template-parts/signal/front.php:225
+msgid "See the project"
+msgid_plural "See all %d projects"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/signal/front.php:278
+msgid "All articles"
+msgstr ""
+
+#: template-parts/signal/front.php:346
+msgid "Ask about this"
+msgstr ""
+
+#: template-parts/signal/front.php:365
+msgid "Who is %s?"
+msgstr ""
+
+#: template-parts/signal/front.php:370
+msgid "Profiles"
+msgstr ""
+
+#: template-parts/signal/front.php:378
+msgid "Press kit: photos and bio"
+msgstr ""
+
+#: template-parts/signal/nav.php:85 template-parts/signal/nav.php:86
+msgid "Latest"
+msgstr ""

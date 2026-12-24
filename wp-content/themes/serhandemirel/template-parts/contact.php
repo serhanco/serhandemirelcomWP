@@ -5,6 +5,10 @@
  * @package serhandemirel
  */
 
+if ( sd_is_signal() ) {
+	get_template_part( 'template-parts/signal/contact' );
+	return;
+}
 ?>
 <!-- 7. Footer / Contact Section -->
 <footer id="contact" class="relative bg-[#020202] text-white pt-24 pb-8 overflow-hidden rounded-t-[3rem] md:rounded-t-[5rem] border-t border-white/10 z-20 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] -mt-6">

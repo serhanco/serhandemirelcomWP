@@ -90,6 +90,10 @@ function sd_render_options_page() {
 			<?php endforeach; ?>
 		</nav>
 
+		<?php if ( ! empty( $tabs[ $tab ]['intro'] ) ) : ?>
+			<p class="sd-options__intro"><?php echo esc_html( $tabs[ $tab ]['intro'] ); ?></p>
+		<?php endif; ?>
+
 		<?php if ( sd_tab_has_i18n( $tab ) && count( $languages ) > 1 ) : ?>
 			<p class="sd-options__langs">
 				<?php esc_html_e( 'Editing texts in:', 'serhandemirel' ); ?>
@@ -181,6 +185,13 @@ function sd_render_option_row( $key, $field, $lang, $default_lang, $multilingual
 						esc_textarea( (string) $value )
 					);
 					break;
+				case 'select':
+					printf( '<select id="%s" name="%s">', esc_attr( $id ), esc_attr( $name ) );
+					foreach ( $field['options'] as $option => $option_label ) {
+						printf( '<option value="%s" %s>%s</option>', esc_attr( $option ), selected( (string) $value, (string) $option, false ), esc_html( $option_label ) );
+					}
+					echo '</select>';
+					break;
 				case 'image':
 					$src = $value ? wp_get_attachment_image_url( (int) $value, 'medium' ) : '';
 					printf(
@@ -260,7 +271,7 @@ function sd_options_assets( $hook ) {
 		return;
 	}
 	wp_enqueue_media();
-	wp_add_inline_style( 'common', '.sd-options__langs .button{margin-right:4px}.sd-options th .dashicons{color:#787c82;font-size:16px;vertical-align:middle}.sd-image__preview img{max-height:120px;width:auto;margin-bottom:6px;border-radius:4px}' );
+	wp_add_inline_style( 'common', '.sd-options__langs .button{margin-right:4px}.sd-options__intro{max-width:760px;font-size:14px}.sd-options th .dashicons{color:#787c82;font-size:16px;vertical-align:middle}.sd-image__preview img{max-height:120px;width:auto;margin-bottom:6px;border-radius:4px}' );
 	wp_add_inline_script(
 		'media-editor',
 		"jQuery(function($){\$(document).on('click','.sd-image__pick',function(e){e.preventDefault();var box=\$(this).closest('.sd-image');var frame=wp.media({multiple:false,library:{type:'image'}});frame.on('select',function(){var a=frame.state().get('selection').first().toJSON();box.find('input').val(a.id);var s=(a.sizes&&a.sizes.medium)||a;box.find('.sd-image__preview').html(\$('<img alt=\"\">').attr('src',s.url));});frame.open();});\$(document).on('click','.sd-image__clear',function(e){e.preventDefault();var box=\$(this).closest('.sd-image');box.find('input').val('');box.find('.sd-image__preview').empty();});});"
