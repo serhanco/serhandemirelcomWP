@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SD_THEME_VERSION', '1.6.0' );
+define( 'SD_THEME_VERSION', '1.6.1' );
 
 /*
  * Content types, fields, the contact form, profile, structured data,
