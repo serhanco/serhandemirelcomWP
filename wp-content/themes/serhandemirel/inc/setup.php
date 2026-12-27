@@ -189,6 +189,11 @@ function sdc_setup_checks() {
 				'fix'   => __( 'Settings → Reading → untick "Discourage search engines".', 'serhandemirel' ),
 			),
 			array(
+				'label' => __( 'Every page may be indexed, not only the front page', 'serhandemirel' ),
+				'ok'    => ! ( function_exists( 'sd_index_front_only' ) && sd_index_front_only() ),
+				'fix'   => __( 'When the rest of the site is ready to be found: Theme options → General → untick "Let search engines index only the front page".', 'serhandemirel' ),
+			),
+			array(
 				'label' => __( 'Mail can be sent (for the contact form)', 'serhandemirel' ),
 				'ok'    => defined( 'WPMS_ON' ) || class_exists( 'PostmanOptions' ) || function_exists( 'fluentSmtpInit' ) || has_action( 'phpmailer_init' ),
 				'fix'   => __( 'Install an SMTP plugin (e.g. WP Mail SMTP or FluentSMTP) and send a test email.', 'serhandemirel' ),

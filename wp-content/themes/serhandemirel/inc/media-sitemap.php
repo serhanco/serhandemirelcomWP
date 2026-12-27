@@ -74,6 +74,9 @@ function sd_media_sitemap_entries() {
 		}
 	}
 	$entries[] = $home;
+	if ( function_exists( 'sd_index_front_only' ) && sd_index_front_only() ) {
+		return $entries;
+	}
 
 	foreach ( array( sd_about_url(), sd_press_url() ) as $url ) {
 		if ( $url && $photos ) {

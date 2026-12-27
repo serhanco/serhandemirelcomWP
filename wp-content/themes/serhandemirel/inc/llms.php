@@ -68,7 +68,10 @@ function sdc_llms_text() {
 		}
 	}
 
-	$sections = array(
+	// With "index only the front page" on, the file lists only the home page and contact.
+	$front_only = function_exists( 'sd_index_front_only' ) && sd_index_front_only();
+
+	$sections = $front_only ? array() : array(
 		'Services'      => get_posts( array( 'post_type' => 'sd_service_page', 'posts_per_page' => 20, 'orderby' => 'menu_order', 'order' => 'ASC' ) + $query ),
 		'Selected work' => get_posts( array( 'post_type' => 'sd_project', 'posts_per_page' => 20, 'orderby' => 'menu_order', 'order' => 'ASC' ) + $query ),
 		'Insights'      => get_posts( array( 'post_type' => 'post', 'posts_per_page' => 20 ) + $query ),
@@ -98,7 +101,7 @@ function sdc_llms_text() {
 		}
 	}
 
-	$industries = get_terms( array( 'taxonomy' => 'sd_industry', 'hide_empty' => true ) + $query );
+	$industries = $front_only ? array() : get_terms( array( 'taxonomy' => 'sd_industry', 'hide_empty' => true ) + $query );
 	if ( is_array( $industries ) && $industries ) {
 		$lines[] = '';
 		$lines[] = '## Industries';
@@ -108,7 +111,7 @@ function sdc_llms_text() {
 		}
 	}
 
-	$terms = get_posts( array( 'post_type' => 'sd_term', 'posts_per_page' => 100, 'orderby' => 'title', 'order' => 'ASC' ) + $query );
+	$terms = $front_only ? array() : get_posts( array( 'post_type' => 'sd_term', 'posts_per_page' => 100, 'orderby' => 'title', 'order' => 'ASC' ) + $query );
 	if ( $terms ) {
 		$lines[] = '';
 		$lines[] = '## Glossary';
@@ -120,7 +123,7 @@ function sdc_llms_text() {
 		}
 	}
 
-	$talks = sdc_get_appearances( 10 );
+	$talks = $front_only ? array() : sdc_get_appearances( 10 );
 	if ( $talks ) {
 		$lines[] = '';
 		$lines[] = '## Talks, trainings and press';
@@ -131,7 +134,7 @@ function sdc_llms_text() {
 		}
 	}
 
-	$pages = array_filter(
+	$pages = $front_only ? array() : array_filter(
 		array(
 			__( 'About', 'serhandemirel' ) => function_exists( 'sd_about_url' ) ? sd_about_url() : '',
 			__( 'FAQ', 'serhandemirel' )   => function_exists( 'sd_faq_url' ) ? sd_faq_url() : '',
