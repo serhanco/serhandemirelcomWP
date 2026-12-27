@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Ekran okuyucular her logoyu bir kez duysun: tekrarlar aria-hidden
             const logoHtml = (logo, copy) => {
                 const src = LOGO_THEME === 'white' ? logo.white : (logo.color || logo.white);
-                const img = `<img src="${escapeAttr(src)}" alt="${copy ? '' : escapeAttr(logo.alt)}" decoding="async" class="h-10 md:h-12 w-auto opacity-40 hover:opacity-100 transition-opacity"${copy ? ' aria-hidden="true"' : ''}>`;
+                const img = `<img src="${escapeAttr(src)}" alt="${copy ? '' : escapeAttr(logo.alt)}" loading="lazy" decoding="async" class="h-10 md:h-12 w-auto opacity-40 hover:opacity-100 transition-opacity"${copy ? ' aria-hidden="true"' : ''}>`;
                 return logo.url ? `<a href="${escapeAttr(logo.url)}" target="_blank" rel="noopener" class="shrink-0"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>${img}</a>` : img;
             };
             let chunkHtml = '';
