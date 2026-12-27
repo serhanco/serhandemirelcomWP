@@ -941,10 +941,7 @@ function sdc_brands_by_industry() {
 				'brands' => array(),
 			);
 		}
-		$groups[ $key ]['brands'][] = array(
-			'name' => $post->post_title,
-			'logo' => $logo,
-		);
+		$groups[ $key ]['brands'][] = sdc_brand_record( $post, $logo );
 	}
 	if ( isset( $groups[0] ) ) {
 		$other = $groups[0];
@@ -952,6 +949,100 @@ function sdc_brands_by_industry() {
 		$groups[0] = $other;
 	}
 	return array_values( $groups );
+}
+
+/**
+ * One brand's public details.
+ *
+ * @param WP_Post $post Brand.
+ * @param string  $logo White logo URL, when already looked up.
+ * @return array{id: int, name: string, logo: string, url: string, period: string, relationship: string, legal_name: string, same_as: string[], start: int, current: bool}
+ */
+function sdc_brand_record( $post, $logo = null ) {
+	$period = trim( (string) sdc_get( $post->ID, 'period' ) );
+	preg_match_all( '/(?:19|20)\d{2}/', $period, $years );
+	$years = array_map( 'intval', $years[0] );
+	// "2022–" (or "2022-") is still going; "2014–2020, client since 2024" ended.
+	$first = (string) strtok( $period, ',' );
+	$open  = (bool) preg_match( '/[–—-]\s*$/u', trim( $first ) ) || (bool) preg_match( '/\b(present|today|now)\b/i', $first );
+	return array(
+		'id'           => (int) $post->ID,
+		'name'         => $post->post_title,
+		'logo'         => null === $logo ? sdc_attachment_src( (int) sdc_get( $post->ID, 'logo_white' ) ) : $logo,
+		'url'          => (string) sdc_get( $post->ID, 'url' ),
+		'period'       => $period,
+		'relationship' => (string) sdc_get( $post->ID, 'relationship' ),
+		'legal_name'   => (string) sdc_get( $post->ID, 'legal_name' ),
+		'same_as'      => sdc_lines( (string) sdc_get( $post->ID, 'same_as' ) ),
+		'start'        => $years ? min( $years ) : 0,
+		'current'      => $open,
+	);
+}
+
+/**
+ * Brands marked "Employer": where I have worked, newest first.
+ *
+ * @return array[] Brand records, see sdc_brand_record().
+ */
+function sdc_brand_career() {
+	static $career = null;
+	if ( null !== $career ) {
+		return $career;
+	}
+	$career = array();
+	$posts  = get_posts(
+		array(
+			'post_type'      => 'sd_brand',
+			'posts_per_page' => -1,
+			'meta_key'       => '_sd_relationship', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small table.
+			'meta_value'     => 'employer', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- small table.
+		)
+	);
+	foreach ( $posts as $post ) {
+		$career[] = sdc_brand_record( $post );
+	}
+	usort(
+		$career,
+		function ( $a, $b ) {
+			if ( $a['current'] !== $b['current'] ) {
+				return $a['current'] ? -1 : 1;
+			}
+			return $b['start'] <=> $a['start'];
+		}
+	);
+	return $career;
+}
+
+/**
+ * Labels for the brand relationship.
+ *
+ * @return array<string, string>
+ */
+function sdc_brand_relationship_labels() {
+	return array(
+		'client'   => __( 'Client', 'serhandemirel' ),
+		'employer' => __( 'Employer', 'serhandemirel' ),
+		'partner'  => __( 'Partner', 'serhandemirel' ),
+		'training' => __( 'Training client', 'serhandemirel' ),
+	);
+}
+
+/**
+ * A brand as a schema.org Organization.
+ *
+ * @param array $brand Brand record.
+ * @return array
+ */
+function sdc_brand_schema( $brand ) {
+	return array_filter(
+		array(
+			'@type'     => 'Organization',
+			'name'      => $brand['name'],
+			'legalName' => $brand['legal_name'],
+			'url'       => $brand['url'],
+			'sameAs'    => $brand['same_as'],
+		)
+	);
 }
 
 /**

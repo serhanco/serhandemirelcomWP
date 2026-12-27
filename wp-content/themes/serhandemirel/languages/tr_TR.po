@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Serhan Demirel 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/serhandemirel\n"
 "POT-Creation-Date: 2026-10-04T13:24:39+00:00\n"
-"PO-Revision-Date: 2026-12-23 21:44+0000\n"
+"PO-Revision-Date: 2026-12-27 23:00+0000\n"
 "Last-Translator: Serhan Demirel\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -2214,3 +2214,411 @@ msgid "%d project"
 msgid_plural "%d projects"
 msgstr[0] "%d proje"
 msgstr[1] "%d proje"
+
+msgid "Home"
+msgstr "Ana sayfa"
+
+msgid "Start over"
+msgstr "Baştan başla"
+
+msgid "Projects and results"
+msgstr "Projeler ve sonuçlar"
+
+msgid "What I can do for you"
+msgstr "Sizin için neler yapabilirim"
+
+msgid "Latest writing"
+msgstr "Son yazılar"
+
+msgid "Error 404"
+msgstr "Hata 404"
+
+msgid "This page"
+msgstr "Bu sayfa"
+
+msgid "drifted away."
+msgstr "kaybolmuş."
+
+msgid ""
+"The link may be old or mistyped. Try a search, or pick one of the places "
+"below."
+msgstr ""
+"Bağlantı eski ya da hatalı yazılmış olabilir. Arama yapın ya da aşağıdaki "
+"sayfalardan birini seçin."
+
+msgid "Search projects, services and insights"
+msgstr "Projelerde, hizmetlerde ve yazılarda ara"
+
+msgid "Talks, trainings & press"
+msgstr "Konuşmalar, eğitimler ve basın"
+
+msgid "Talks, trainings<br><span class=\"gradient-text\">&amp; press.</span>"
+msgstr "Konuşmalar, eğitimler<br><span class=\"gradient-text\">ve basın.</span>"
+
+msgid "Get in touch"
+msgstr "İletişime geçin"
+
+msgid "Watch"
+msgstr "İzle"
+
+msgid "Filter by type"
+msgstr "Türe göre süz"
+
+msgid "Nothing here yet."
+msgstr "Burada henüz bir şey yok."
+
+msgid "Digital growth,<br><span class=\"gradient-text\">in plain words.</span>"
+msgstr "Dijital büyüme,<br><span class=\"gradient-text\">sade bir dille.</span>"
+
+msgid "Letters"
+msgstr "Harfler"
+
+msgid "Search terms"
+msgstr "Terimlerde ara"
+
+msgid "No term matches. Try another word."
+msgstr "Eşleşen terim yok. Başka bir kelime deneyin."
+
+msgid "No terms yet."
+msgstr "Henüz terim yok."
+
+msgid "Link copied"
+msgstr "Bağlantı kopyalandı"
+
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+msgid "Categories"
+msgstr "Kategoriler"
+
+msgid "Search insights"
+msgstr "Yazılarda ara"
+
+msgid "Newsletter"
+msgstr "Bülten"
+
+msgid "Subscribe"
+msgstr "Abone ol"
+
+msgid "No post on this page matches. Press Enter to search all posts."
+msgstr "Bu sayfada eşleşen yazı yok. Tüm yazılarda aramak için Enter’a basın."
+
+msgid "Load more"
+msgstr "Daha fazla yükle"
+
+msgid "Since %s"
+msgstr "Başlangıç: %s"
+
+msgid "Other"
+msgstr "Diğer"
+
+msgid "Google"
+msgstr "Google"
+
+msgid "ChatGPT or another AI assistant"
+msgstr "ChatGPT ya da başka bir yapay zekâ asistanı"
+
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+msgid "A referral"
+msgstr "Bir tavsiye"
+
+msgid "An event or training"
+msgstr "Bir etkinlik ya da eğitim"
+
+msgid "Please agree to the use of your details so I can reply."
+msgstr "Size yanıt verebilmem için bilgilerinizin kullanılmasını onaylayın."
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Privacy notice"
+msgstr "Aydınlatma metni"
+
+msgid "Pages"
+msgstr "Sayfalar"
+
+msgid "Breadcrumb"
+msgstr "Sayfa yolu"
+
+msgid "Read"
+msgstr "Oku"
+
+msgid "Published"
+msgstr "Yayınlandı"
+
+msgid "Updated"
+msgstr "Güncellendi"
+
+msgid "Organiser not named"
+msgstr "Düzenleyen belirtilmemiş"
+
+msgid "Event page"
+msgstr "Etkinlik sayfası"
+
+msgid "Listen"
+msgstr "Dinle"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Slides"
+msgstr "Sunum"
+
+msgid "From the insights"
+msgstr "Yazılardan"
+
+msgid "years in digital"
+msgstr "yıl dijitalde"
+
+msgid "projects shipped"
+msgstr "tamamlanan proje"
+
+msgid "industries"
+msgstr "sektör"
+
+msgid "talks, trainings and press"
+msgstr "konuşma, eğitim ve basın"
+
+msgid "Employer"
+msgstr "İşveren"
+
+msgid "Partner"
+msgstr "İş ortağı"
+
+msgid "Training client"
+msgstr "Eğitim müşterisi"
+
+msgid "Results for “%s”"
+msgstr "“%s” için sonuçlar"
+
+msgid "Search again"
+msgstr "Yeniden ara"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Nothing matched. Try fewer or different words."
+msgstr "Eşleşen bir şey yok. Daha az ya da farklı kelimeler deneyin."
+
+msgid "Challenge"
+msgstr "Sorun"
+
+msgid "Approach"
+msgstr "Yaklaşım"
+
+msgid "Outcome"
+msgstr "Sonuç"
+
+msgid "Client name withheld"
+msgstr "Müşteri adı gizli"
+
+msgid "Role: %s"
+msgstr "Rol: %s"
+
+msgid "Results"
+msgstr "Sonuçlar"
+
+msgid "Next project"
+msgstr "Sonraki proje"
+
+msgid "All work"
+msgstr "Tüm projeler"
+
+msgid "Engagement"
+msgstr "Çalışma şekli"
+
+msgid "Where"
+msgstr "Nerede"
+
+msgid "Price"
+msgstr "Fiyat"
+
+msgid "Book a 15-min call"
+msgstr "15 dakikalık görüşme ayarlayın"
+
+msgid "A good fit if"
+msgstr "Size uygunsa"
+
+msgid "Not a fit if"
+msgstr "Uygun değilse"
+
+msgid "What clients say"
+msgstr "Müşteriler ne diyor"
+
+msgid "Industries:"
+msgstr "Sektörler:"
+
+msgid "All questions"
+msgstr "Tüm sorular"
+
+msgid "Sources"
+msgstr "Kaynaklar"
+
+msgid "Related service"
+msgstr "İlgili hizmet"
+
+msgid "See the service"
+msgstr "Hizmete bakın"
+
+msgid "Also called"
+msgstr "Diğer adları"
+
+msgid "Definition"
+msgstr "Tanım"
+
+msgid "From the field"
+msgstr "Sahadan"
+
+msgid "%s case study"
+msgstr "%s vaka çalışması"
+
+msgid "Questions"
+msgstr "Sorular"
+
+msgid "Related terms"
+msgstr "İlgili terimler"
+
+msgid "Read more"
+msgstr "Devamını oku"
+
+msgid "All terms"
+msgstr "Tüm terimler"
+
+msgid "Key takeaways"
+msgstr "Öne çıkanlar"
+
+msgid "Answers:"
+msgstr "Yanıtladığı soru:"
+
+msgid "On this page"
+msgstr "Bu sayfada"
+
+msgid "From my work"
+msgstr "Kendi işimden"
+
+msgid "Read the case study"
+msgstr "Vaka çalışmasını okuyun"
+
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+msgid "Share"
+msgstr "Paylaş"
+
+msgid "In the glossary"
+msgstr "Sözlükte"
+
+msgid "Keep reading"
+msgstr "Okumaya devam edin"
+
+msgid "Problems I solve"
+msgstr "Çözdüğüm sorunlar"
+
+msgid "%s work"
+msgstr "%s projeleri"
+
+msgid "Also worked with"
+msgstr "Birlikte çalıştığım diğer markalar"
+
+msgid "%s questions"
+msgstr "%s soruları"
+
+msgid "Every answer here also lives on the page it belongs to."
+msgstr "Buradaki her yanıt, ait olduğu sayfada da yer alıyor."
+
+msgid "Ask me"
+msgstr "Bana sorun"
+
+msgid "Search questions"
+msgstr "Sorularda ara"
+
+msgid "From: %s"
+msgstr "Kaynak: %s"
+
+msgid "No question matches. Try another word, or ask me directly."
+msgstr "Eşleşen soru yok. Başka bir kelime deneyin ya da doğrudan bana sorun."
+
+msgid "Answers reviewed %s"
+msgstr "Yanıtlar %s tarihinde gözden geçirildi"
+
+msgid "About the author"
+msgstr "Yazar hakkında"
+
+msgid "Work with me"
+msgstr "Benimle çalışın"
+
+msgid "What changed:"
+msgstr "Ne değişti:"
+
+msgid "About:"
+msgstr "Konu:"
+
+msgid "Remove the service"
+msgstr "Hizmeti kaldır"
+
+msgid "How did you find me?"
+msgstr "Beni nasıl buldunuz?"
+
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+msgid "I agree that my details are used to reply to this message."
+msgstr ""
+"Bilgilerimin bu mesaja yanıt vermek için kullanılmasını kabul ediyorum."
+
+msgid "%s on LinkedIn"
+msgstr "LinkedIn’de %s"
+
+msgid "Works in %s"
+msgstr "Çalıştığı diller: %s"
+
+msgid "Where I have worked"
+msgstr "Çalıştığım yerler"
+
+msgid "Now"
+msgstr "Şu an"
+
+msgid "Awards & memberships"
+msgstr "Ödüller ve üyelikler"
+
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] "%d dk"
+msgstr[1] "%d dk"
+
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d hafta"
+msgstr[1] "%d hafta"
+
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d ay"
+msgstr[1] "%d ay"
+
+msgid "%d year in digital"
+msgid_plural "%d years in digital"
+msgstr[0] "Dijitalde %d yıl"
+msgstr[1] "Dijitalde %d yıl"
+
+msgid "%d person"
+msgid_plural "%d people"
+msgstr[0] "%d kişi"
+msgstr[1] "%d kişi"
+
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] "%d sonuç"
+msgstr[1] "%d sonuç"
+
+msgid "%d brand"
+msgid_plural "%d brands"
+msgstr[0] "%d marka"
+msgstr[1] "%d marka"
+
+msgid "Search %d question"
+msgid_plural "Search %d questions"
+msgstr[0] "%d soruda ara"
+msgstr[1] "%d soruda ara"

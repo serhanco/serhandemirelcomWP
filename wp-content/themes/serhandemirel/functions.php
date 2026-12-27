@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SD_THEME_VERSION', '1.6.1' );
+define( 'SD_THEME_VERSION', '1.7.0' );
 
 /*
  * Content types, fields, the contact form, profile, structured data,
@@ -29,6 +29,7 @@ require get_template_directory() . '/inc/options-page.php';
 require get_template_directory() . '/inc/tracking.php';
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/i18n.php';
+require get_template_directory() . '/inc/lang-fallback.php';
 require get_template_directory() . '/inc/subpages.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/staging.php';

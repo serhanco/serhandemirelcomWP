@@ -221,3 +221,25 @@ function sd_project_archive_query( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'sd_project_archive_query' );
+
+/**
+ * An archive with nothing in it answers "not found".
+ *
+ * WordPress shows an empty page with a 200 status for a category, an
+ * industry, a service area or a content type that has no published items
+ * yet (Talks & press before the first talk, an industry with no project).
+ * Such a page looks broken to visitors and is thin content to search
+ * engines, so it gets the 404 page until something is published in it.
+ */
+function sd_empty_archive_404() {
+	global $wp_query;
+	if ( is_admin() || is_feed() || is_search() || is_paged() || ! $wp_query || $wp_query->have_posts() ) {
+		return;
+	}
+	if ( is_post_type_archive() || is_category() || is_tag() || is_tax() ) {
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+}
+add_action( 'wp', 'sd_empty_archive_404' );
