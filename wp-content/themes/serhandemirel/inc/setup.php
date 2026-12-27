@@ -126,7 +126,8 @@ function sdc_setup_languages() {
 		'hide_default'  => true,
 		'rewrite'       => true,
 		'browser'       => false,
-		'redirect_lang' => false,
+		// A translated front page lives at /tr/, not /tr/<page-slug>/.
+		'redirect_lang' => true,
 	);
 	$options = PLL()->options;
 	foreach ( $wanted as $key => $value ) {
@@ -297,6 +298,30 @@ function sdc_setup_pages() {
 }
 
 /**
+ * A theme string in another language, read from the theme's own .mo file.
+ * switch_to_locale() does not reload the theme's translations everywhere
+ * (WP-CLI, for one), so the copies would keep their English titles.
+ *
+ * @param string $text   English text, as in the theme.
+ * @param string $locale Locale such as tr_TR.
+ * @return string
+ */
+function sdc_setup_translate( $text, $locale ) {
+	static $files = array();
+	if ( ! array_key_exists( $locale, $files ) ) {
+		$files[ $locale ] = null;
+		$file             = get_template_directory() . '/languages/' . $locale . '.mo';
+		if ( class_exists( 'MO' ) && is_readable( $file ) ) {
+			$mo = new MO();
+			if ( $mo->import_from_file( $file ) ) {
+				$files[ $locale ] = $mo;
+			}
+		}
+	}
+	return $files[ $locale ] ? $files[ $locale ]->translate( $text ) : $text;
+}
+
+/**
  * Give the front page and the posts page a copy in every language, as
  * Polylang needs. The other pages keep one copy in the default language
  * until they are translated; lists and links fall back to it.
@@ -321,12 +346,9 @@ function sdc_setup_page_translations() {
 			if ( ! empty( $group[ $language->slug ] ) && get_post( $group[ $language->slug ] ) ) {
 				continue;
 			}
-			// The copy's title, in its own language.
-			$switched = switch_to_locale( $language->locale );
-			$title    = 'front' === $role ? __( 'Home', 'serhandemirel' ) : __( 'Insights', 'serhandemirel' );
-			if ( $switched ) {
-				restore_previous_locale();
-			}
+			// The copy's title, in its own language. Both strings are in the
+			// theme's translations (404 page, menu).
+			$title = sdc_setup_translate( 'front' === $role ? 'Home' : 'Insights', $language->locale );
 			$id = wp_insert_post(
 				array(
 					'post_type'   => 'page',
