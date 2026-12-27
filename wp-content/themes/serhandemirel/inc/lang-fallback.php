@@ -107,14 +107,15 @@ function sd_lang_fallback_query( $query ) {
 		$widened = true;
 	}
 
-	// Other queries get a tax_query clause from Polylang.
-	if ( ! $widened && ! empty( $query->query_vars['tax_query'] ) && is_array( $query->query_vars['tax_query'] ) ) {
+	// Other queries get a tax_query clause from Polylang. The posts page
+	// gets both, so both are widened.
+	if ( ! empty( $query->query_vars['tax_query'] ) && is_array( $query->query_vars['tax_query'] ) ) {
 		$cur_tt  = (int) $current->get_tax_prop( 'language', 'term_taxonomy_id' );
 		$def_tt  = (int) $default->get_tax_prop( 'language', 'term_taxonomy_id' );
 		$clauses = $query->query_vars['tax_query'];
-		$widened = sd_lang_fallback_widen_clause( $clauses, $cur_tt, $def_tt );
-		if ( $widened ) {
+		if ( sd_lang_fallback_widen_clause( $clauses, $cur_tt, $def_tt ) ) {
 			$query->set( 'tax_query', $clauses );
+			$widened = true;
 		}
 	}
 
