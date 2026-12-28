@@ -369,6 +369,12 @@ html[data-mode="light"] .skin-signal .bg-black\/40.text-white, html[data-mode="l
 html[data-mode="light"] .skin-signal :is([class*="from-black"], :has(> [class*="from-black"]), .portfolio-item, .sd-on-media) img { filter: none; }
 html[data-mode="light"] .skin-signal :has(> [class*="from-black"]) .text-gray-300 { color: #e5e7eb; }
 html[data-mode="light"] .skin-signal .sd-part.bg-white { background: var(--sg-accent); color: var(--sg-accent-ink); }
+/* Day: pastel status colours from the night palette ("Now", service ticks, talk types) darkened to stay readable; dark media blocks keep them. */
+html[data-mode="light"] .skin-signal :is(.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-green-400):not(:is(.portfolio-item, .sd-on-media, [class*="from-black"]) *) { color: #15803d; }
+html[data-mode="light"] .skin-signal :is(.text-amber-300, .text-amber-400):not(:is(.portfolio-item, .sd-on-media, [class*="from-black"]) *) { color: #b45309; }
+html[data-mode="light"] .skin-signal .text-teal-400:not(:is(.portfolio-item, .sd-on-media, [class*="from-black"]) *) { color: #0f766e; }
+html[data-mode="light"] .skin-signal :is(.text-sky-300, .text-blue-300):not(:is(.portfolio-item, .sd-on-media, [class*="from-black"]) *) { color: #1d4ed8; }
+html[data-mode="light"] .skin-signal :is(.text-purple-200, .text-purple-300, .text-pink-300):not(:is(.portfolio-item, .sd-on-media, [class*="from-black"]) *) { color: #6d28d9; }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {

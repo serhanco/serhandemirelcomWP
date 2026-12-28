@@ -76,14 +76,8 @@ if ( sd_is_signal() ) {
             </p>
             <div class="flex flex-wrap justify-center gap-x-8 gap-y-2">
                 <?php
-                // Reference pages, shown once they have content.
-                $sd_more = array_filter(
-                    array(
-                        __( 'FAQ', 'serhandemirel' )           => sd_faq_url(),
-                        __( 'Glossary', 'serhandemirel' )      => sd_archive_url_if_any( 'sd_term' ),
-                        __( 'Talks & press', 'serhandemirel' ) => sd_archive_url_if_any( 'sd_appearance' ),
-                    )
-                );
+                // The site's own pages, shown once they have content.
+                $sd_more = sd_footer_links();
                 foreach ( $sd_more as $sd_label => $sd_url ) :
                     ?>
                 <a href="<?php echo esc_url( $sd_url ); ?>" class="hover:text-white transition-colors"><?php echo esc_html( $sd_label ); ?></a>

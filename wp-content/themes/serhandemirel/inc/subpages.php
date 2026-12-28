@@ -333,3 +333,26 @@ function sd_placeholder_style( $index ) {
 	$pair  = $pairs[ $index % count( $pairs ) ];
 	return sprintf( 'background:radial-gradient(circle at 30%% 30%%,%1$s88,transparent 60%%),radial-gradient(circle at 80%% 70%%,%2$s77,transparent 55%%),#0b0b10', $pair[0], $pair[1] );
 }
+
+/**
+ * Links under the contact block, in both looks: the site's own pages,
+ * each shown once it has content.
+ *
+ * @return array<string, string> URLs keyed by label.
+ */
+function sd_footer_links() {
+	$privacy = function_exists( 'sd_opt' ) && sd_opt( 'privacy_url' ) ? (string) sd_opt( 'privacy_url' ) : get_privacy_policy_url();
+	return array_filter(
+		array(
+			__( 'Services', 'serhandemirel' )       => sd_archive_url_if_any( 'sd_service_page' ),
+			__( 'Work', 'serhandemirel' )           => sd_archive_url_if_any( 'sd_project' ),
+			__( 'Insights', 'serhandemirel' )       => sd_insights_url(),
+			__( 'About', 'serhandemirel' )          => sd_about_url(),
+			__( 'Press kit', 'serhandemirel' )      => function_exists( 'sd_press_url' ) ? sd_press_url() : '',
+			__( 'FAQ', 'serhandemirel' )            => sd_faq_url(),
+			__( 'Glossary', 'serhandemirel' )       => sd_archive_url_if_any( 'sd_term' ),
+			__( 'Talks & press', 'serhandemirel' )  => sd_archive_url_if_any( 'sd_appearance' ),
+			__( 'Privacy notice', 'serhandemirel' ) => $privacy,
+		)
+	);
+}

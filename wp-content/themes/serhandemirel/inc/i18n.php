@@ -44,14 +44,18 @@ function sd_nav_items() {
 		'work'      => array( '#portfolio', __( 'Work', 'serhandemirel' ), '💼' ),
 		'insights'  => array( '#insights', __( 'Insights', 'serhandemirel' ), '📝' ),
 	);
-	// Away from the home page, Work and Insights lead to their own pages.
+	// Away from the home page, Expertise, Work and Insights lead to their
+	// own pages: the service pages, the project archive and the posts page.
+	$front = is_front_page();
 	$pages = array(
-		'work'     => is_front_page() ? '' : (string) get_post_type_archive_link( 'sd_project' ),
-		'insights' => is_front_page() ? '' : sd_insights_url(),
+		'expertise' => $front ? '' : sd_archive_url_if_any( 'sd_service_page' ),
+		'work'      => $front ? '' : (string) get_post_type_archive_link( 'sd_project' ),
+		'insights'  => $front ? '' : sd_insights_url(),
 	);
 	$current = array(
-		'work'     => is_post_type_archive( 'sd_project' ) || is_singular( 'sd_project' ) || is_tax( array( 'sd_industry', 'sd_service' ) ),
-		'insights' => is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_author() || is_date(),
+		'expertise' => is_post_type_archive( 'sd_service_page' ) || is_singular( 'sd_service_page' ),
+		'work'      => is_post_type_archive( 'sd_project' ) || is_singular( 'sd_project' ) || is_tax( array( 'sd_industry', 'sd_service' ) ),
+		'insights'  => is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_author() || is_date(),
 	);
 	$links = array();
 	foreach ( $sections as $section => $link ) {
@@ -63,6 +67,16 @@ function sd_nav_items() {
 				'active' => ! empty( $current[ $section ] ),
 			);
 		}
+	}
+	// The About page closes the menu once it exists.
+	$about = sd_about_url();
+	if ( $about ) {
+		$links[] = array(
+			'url'    => $about,
+			'label'  => __( 'About', 'serhandemirel' ),
+			'icon'   => '🙋',
+			'active' => is_page_template( 'template-profile.php' ),
+		);
 	}
 	return $links;
 }

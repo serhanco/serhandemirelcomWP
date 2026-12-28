@@ -19,9 +19,11 @@ get_header();
                         <a href="<?php the_permalink(); ?>" class="hover:text-gray-300 transition-colors"><?php the_title(); ?></a>
                     <?php endif; ?>
                 </h1>
-                <div class="text-gray-300 leading-relaxed space-y-4">
-                    <?php is_singular() ? the_content() : the_excerpt(); ?>
-                </div>
+                <?php if ( is_singular() ) : ?>
+                    <div class="sd-prose"><?php the_content(); ?></div>
+                <?php else : ?>
+                    <div class="text-gray-300 leading-relaxed space-y-4"><?php the_excerpt(); ?></div>
+                <?php endif; ?>
             </article>
         <?php endwhile; ?>
         <?php the_posts_pagination(); ?>

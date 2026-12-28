@@ -14,15 +14,7 @@ if ( ! $sd_needs ) {
 	$sd_needs = wp_list_pluck( sd_expertise_cards(), 'title' );
 }
 $sd_needs = array_slice( $sd_needs, 0, 5 );
-$sd_more  = array_filter(
-	array(
-		__( 'About', 'serhandemirel' )         => sd_about_url(),
-		__( 'Press kit', 'serhandemirel' )     => function_exists( 'sd_press_url' ) ? sd_press_url() : '',
-		__( 'FAQ', 'serhandemirel' )           => sd_faq_url(),
-		__( 'Glossary', 'serhandemirel' )      => sd_archive_url_if_any( 'sd_term' ),
-		__( 'Talks & press', 'serhandemirel' ) => sd_archive_url_if_any( 'sd_appearance' ),
-	)
-);
+$sd_more  = sd_footer_links();
 ?>
 <footer id="contact" class="sg-contact">
     <div class="sg-wrap">
