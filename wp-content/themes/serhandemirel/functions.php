@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SD_THEME_VERSION', '1.7.1' );
+define( 'SD_THEME_VERSION', '1.7.2' );
 
 /*
  * Content types, fields, the contact form, profile, structured data,
@@ -78,8 +78,27 @@ function sd_setup() {
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'html5', array( 'script', 'style', 'search-form', 'gallery', 'caption' ) );
+	// Brand logos show at most 48px tall (96px on retina): a small copy
+	// instead of the 800px+ upload keeps the logo marquee light.
+	add_image_size( 'sd-logo', 480, 120, false );
 }
 add_action( 'after_setup_theme', 'sd_setup' );
+
+/**
+ * Save resized copies of JPEG and PNG uploads as WebP, as the static site
+ * did. The original upload stays as it was; WebP keeps PNG transparency.
+ *
+ * @param array<string, string> $formats Source MIME type => output MIME type.
+ * @return array<string, string>
+ */
+function sd_webp_subsizes( $formats ) {
+	if ( wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+		$formats['image/jpeg'] = 'image/webp';
+		$formats['image/png']  = 'image/webp';
+	}
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'sd_webp_subsizes' );
 
 /**
  * Use "|" between site title and tagline, as the static site did.

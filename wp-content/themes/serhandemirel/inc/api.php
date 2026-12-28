@@ -45,14 +45,14 @@ function sdc_get_brands() {
 		if ( ! sdc_get( $post->ID, 'visible' ) ) {
 			continue;
 		}
-		$white = sdc_attachment_src( (int) sdc_get( $post->ID, 'logo_white' ) );
+		$white = sdc_attachment_src( (int) sdc_get( $post->ID, 'logo_white' ), 'sd-logo' );
 		if ( ! $white ) {
 			continue;
 		}
 		$brands[] = array(
 			'name'  => $post->post_title,
 			'white' => $white,
-			'color' => sdc_attachment_src( (int) sdc_get( $post->ID, 'logo_color' ) ),
+			'color' => sdc_attachment_src( (int) sdc_get( $post->ID, 'logo_color' ), 'sd-logo' ),
 			'url'   => (string) sdc_get( $post->ID, 'url' ),
 		);
 	}
