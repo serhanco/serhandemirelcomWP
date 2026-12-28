@@ -4,8 +4,8 @@
  *
  * The About page: who Serhan is (from the Profile screen), a few numbers,
  * the bio (the page's own content, or the long bio when the page is
- * empty), talks and press, what clients say, brands by industry,
- * expertise, certificates, awards, and the page's dates.
+ * empty), where I have worked, talks and press, what clients say, brands
+ * by industry, expertise, certificates, awards, and the page's dates.
  *
  * @package serhandemirel
  */
@@ -23,6 +23,8 @@ while ( have_posts() ) :
 	$talks   = sdc_get_appearances( 4 );
 	$quotes  = sdc_get_testimonials( array( 'limit' => 2 ) );
 	$brands  = sdc_brands_by_industry();
+	$career  = sdc_brand_career();
+	$rel     = sdc_brand_relationship_labels();
 	$certs   = sdc_parse_credentials( $profile['credentials'] ?? array() );
 	$schools = $profile['alumni_of'] ?? array();
 	$honours = array_merge( sdc_parse_credentials( $profile['awards'] ?? array() ), sdc_parse_credentials( $profile['memberships'] ?? array() ) );
@@ -86,6 +88,35 @@ while ( have_posts() ) :
         <div class="sd-prose max-w-3xl mt-10"><?php echo wp_kses_post( $bio ); ?></div>
         <?php endif; ?>
 
+        <?php if ( $career ) : ?>
+        <section class="mt-20" aria-labelledby="sd-career">
+            <h2 id="sd-career" class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-8"><?php esc_html_e( 'Where I have worked', 'serhandemirel' ); ?></h2>
+            <ol class="sd-career border-l border-white/10 ml-2 space-y-6">
+                <?php foreach ( $career as $job ) : ?>
+                <li class="relative pl-8">
+                    <span class="absolute -left-[5px] top-2 w-[9px] h-[9px] rounded-full <?php echo $job['current'] ? 'bg-emerald-400' : 'bg-white/30'; ?>" aria-hidden="true"></span>
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <?php if ( $job['period'] ) : ?>
+                        <span class="sd-career__period text-sm font-mono text-gray-400 min-w-[7.5rem]"><?php echo esc_html( $job['period'] ); ?></span>
+                        <?php endif; ?>
+                        <?php if ( $job['logo'] ) : ?>
+                        <img src="<?php echo esc_url( $job['logo'] ); ?>" alt="" loading="lazy" class="h-6 w-auto max-w-[120px] object-contain opacity-80">
+                        <?php endif; ?>
+                        <?php if ( $job['url'] ) : ?>
+                        <a href="<?php echo esc_url( $job['url'] ); ?>" target="_blank" rel="noopener" class="text-lg font-semibold text-white hover:underline underline-offset-4"><?php echo esc_html( $job['name'] ); ?></a>
+                        <?php else : ?>
+                        <span class="text-lg font-semibold text-white"><?php echo esc_html( $job['name'] ); ?></span>
+                        <?php endif; ?>
+                        <?php if ( $job['current'] ) : ?>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-400/10 text-emerald-300 text-xs font-semibold"><?php esc_html_e( 'Now', 'serhandemirel' ); ?></span>
+                        <?php endif; ?>
+                    </div>
+                </li>
+                <?php endforeach; ?>
+            </ol>
+        </section>
+        <?php endif; ?>
+
         <?php if ( $talks ) : ?>
         <section class="mt-20">
             <div class="flex items-end justify-between gap-4 mb-4">
@@ -128,7 +159,10 @@ while ( have_posts() ) :
                     <?php endif; ?>
                     <div class="flex flex-wrap gap-2">
                         <?php foreach ( $group['brands'] as $brand ) : ?>
-                        <span class="h-12 px-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-center"><img src="<?php echo esc_url( $brand['logo'] ); ?>" alt="<?php echo esc_attr( $brand['name'] ); ?>" loading="lazy" class="h-6 w-auto max-w-[120px] object-contain opacity-80"></span>
+                            <?php
+                            $note = array_filter( array( 'client' !== $brand['relationship'] && isset( $rel[ $brand['relationship'] ] ) ? $rel[ $brand['relationship'] ] : '', $brand['period'] ) );
+                            ?>
+                        <span class="sd-brand-chip h-12 px-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-3" title="<?php echo esc_attr( implode( ' · ', array_merge( array( $brand['name'] ), $note ) ) ); ?>"><img src="<?php echo esc_url( $brand['logo'] ); ?>" alt="<?php echo esc_attr( $brand['name'] ); ?>" loading="lazy" class="h-6 w-auto max-w-[120px] object-contain opacity-80"><?php if ( $note ) : ?><span class="text-[11px] leading-tight text-gray-500 whitespace-nowrap"><?php echo esc_html( implode( ' · ', $note ) ); ?></span><?php endif; ?></span>
                         <?php endforeach; ?>
                     </div>
                 </div>

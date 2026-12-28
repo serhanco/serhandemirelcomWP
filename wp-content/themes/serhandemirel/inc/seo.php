@@ -135,6 +135,35 @@ function sd_seo_document_title( $title ) {
 add_filter( 'pre_get_document_title', 'sd_seo_document_title' );
 
 /**
+ * "Let search engines index only the front page" (Theme options → General,
+ * on by default while the site is new): every other page is noindex, follow,
+ * and the sitemaps and llms.txt list only the front page.
+ *
+ * @return bool
+ */
+function sd_index_front_only() {
+	return function_exists( 'sd_opt' ) && (bool) sd_opt( 'index_front_only' );
+}
+
+/**
+ * The static front page and its translations; empty when the front page
+ * shows the latest posts.
+ *
+ * @return int[]
+ */
+function sd_front_page_ids() {
+	$front = (int) get_option( 'page_on_front' );
+	if ( 'page' !== get_option( 'show_on_front' ) || ! $front ) {
+		return array();
+	}
+	$ids = array( $front );
+	if ( function_exists( 'pll_get_post_translations' ) ) {
+		$ids = array_merge( $ids, array_values( (array) pll_get_post_translations( $front ) ) );
+	}
+	return array_values( array_unique( array_map( 'intval', $ids ) ) );
+}
+
+/**
  * "Hide from search engines": noindex on the page itself. Tag and date
  * archives are thin lists of posts that already have a home (Insights and
  * its categories), so they stay out of the index too; their links are
@@ -144,7 +173,7 @@ add_filter( 'pre_get_document_title', 'sd_seo_document_title' );
  * @return array
  */
 function sd_noindex_robots( $robots ) {
-	if ( ( is_singular() && sdc_is_noindex( get_queried_object_id() ) ) || is_tag() || is_date() ) {
+	if ( ( is_singular() && sdc_is_noindex( get_queried_object_id() ) ) || is_tag() || is_date() || ( sd_index_front_only() && ! is_front_page() ) ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}
@@ -326,9 +355,42 @@ add_filter( 'wp_sitemaps_posts_query_args', 'sd_sitemap_skip_noindex' );
  */
 function sd_sitemap_post_types( $post_types ) {
 	unset( $post_types['sd_appearance'], $post_types['sd_testimonial'] );
+	if ( sd_index_front_only() ) {
+		// Only the page sitemap stays: it lists the front page (see below).
+		return array_intersect_key( $post_types, array( 'page' => true ) );
+	}
 	return $post_types;
 }
 add_filter( 'wp_sitemaps_post_types', 'sd_sitemap_post_types' );
+
+/**
+ * With "index only the front page" on, the page sitemap holds the front
+ * page alone. When the front page shows the latest posts, WordPress adds
+ * the home address to the page sitemap by itself, so no page is listed.
+ *
+ * @param array  $args      Query arguments.
+ * @param string $post_type Post type.
+ * @return array
+ */
+function sd_sitemap_front_only( $args, $post_type ) {
+	if ( sd_index_front_only() && 'page' === $post_type ) {
+		$ids              = sd_front_page_ids();
+		$args['post__in'] = $ids ? $ids : array( 0 );
+	}
+	return $args;
+}
+add_filter( 'wp_sitemaps_posts_query_args', 'sd_sitemap_front_only', 20, 2 );
+
+/**
+ * No term archives in the sitemap while only the front page is indexed.
+ *
+ * @param array $taxonomies Taxonomies in the sitemap.
+ * @return array
+ */
+function sd_sitemap_taxonomies_front_only( $taxonomies ) {
+	return sd_index_front_only() ? array() : $taxonomies;
+}
+add_filter( 'wp_sitemaps_taxonomies', 'sd_sitemap_taxonomies_front_only', 20 );
 
 /**
  * Crawlers that collect text to train AI models, as opposed to the ones

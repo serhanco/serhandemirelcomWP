@@ -112,6 +112,15 @@ function sdc_schema_person() {
 			)
 		);
 	}
+	// Brands marked "Employer": the ongoing ones as worksFor, past ones as alumniOf.
+	foreach ( function_exists( 'sdc_brand_career' ) ? sdc_brand_career() : array() as $job ) {
+		if ( $job['current'] ) {
+			$person['worksFor']   = isset( $person['worksFor']['@type'] ) ? array( $person['worksFor'] ) : ( $person['worksFor'] ?? array() );
+			$person['worksFor'][] = sdc_brand_schema( $job );
+		} else {
+			$person['alumniOf'][] = sdc_brand_schema( $job );
+		}
+	}
 	foreach ( $profile['alumni_of'] as $school ) {
 		$person['alumniOf'][] = array(
 			'@type' => 'EducationalOrganization',
