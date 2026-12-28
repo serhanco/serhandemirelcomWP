@@ -56,6 +56,12 @@ function sd_option_tabs() {
 					'type'  => 'image',
 					'help'  => __( 'Shown when the site is shared on LinkedIn, WhatsApp or X. 1200×630 works best. Empty uses the theme\'s card with your name and title.', 'serhandemirel' ),
 				),
+				'index_front_only' => array(
+					'label'   => __( 'Let search engines index only the front page', 'serhandemirel' ),
+					'type'    => 'checkbox',
+					'default' => true,
+					'help'    => __( 'On (for now): every page except the front page asks search engines not to index it (links are still followed) and stays out of the sitemaps and llms.txt. Turn it off when the rest of the site is ready to be found. Test copies on a staging address are never indexed, whatever this says.', 'serhandemirel' ),
+				),
 				'block_ai_training' => array(
 					'label' => __( 'Keep AI training crawlers out', 'serhandemirel' ),
 					'type'  => 'checkbox',

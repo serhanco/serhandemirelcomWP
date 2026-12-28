@@ -10,7 +10,7 @@ $hovers    = array( 'group-hover:text-pink-400', 'group-hover:text-blue-400' );
 $hover     = $hovers[ ( $args['index'] ?? 0 ) % count( $hovers ) ];
 ?>
 <a href="<?php echo esc_url( get_permalink( $card_post ) ); ?>" class="group block">
-    <div class="overflow-hidden rounded-3xl mb-6 glass relative aspect-video">
+    <div class="overflow-hidden rounded-3xl mb-6 glass relative aspect-video"<?php echo has_post_thumbnail( $card_post ) ? '' : ' style="' . esc_attr( sd_placeholder_style( (int) ( $args['index'] ?? 0 ) + 2 ) ) . '"'; ?>>
         <?php if ( has_post_thumbnail( $card_post ) ) : ?>
             <?php echo get_the_post_thumbnail( $card_post, 'large', array( 'class' => 'w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700', 'loading' => 'lazy' ) ); ?>
         <?php endif; ?>

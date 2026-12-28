@@ -177,6 +177,9 @@ function sdc_sources( $post_id ) {
  * @return bool
  */
 function sdc_is_noindex( $post_id ) {
+	if ( function_exists( 'sd_index_front_only' ) && sd_index_front_only() && ! in_array( (int) $post_id, sd_front_page_ids(), true ) ) {
+		return true;
+	}
 	return (bool) sdc_get( $post_id, 'noindex' );
 }
 
